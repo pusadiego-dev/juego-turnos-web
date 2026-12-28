@@ -31,6 +31,8 @@ progress::-moz-progress-bar { background: #e2703a; }
 const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":399400,"index.wasm":37695054},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 // Bytes de cada archivo empaquetado; los rellena web/exportar.sh.
 const PESOS = {'index.wasm': 12529900, 'index.pck': 495704};
+// Cambia con cada versión, para que el navegador no use archivos guardados de la anterior.
+const VERSION = 'a1c28aad';
 const estado = document.getElementById('estado');
 const barra = document.getElementById('barra');
 const total = Object.values(PESOS).reduce((a, b) => a + b, 0);
@@ -45,7 +47,7 @@ function fallo(e) {
 // El motor y los datos viajan comprimidos y en texto (JSON con base64): así los sirve
 // cualquier alojamiento, incluso los que no admiten archivos binarios.
 async function bajar(nombre, tipo) {
-  const r = await fetch(nombre + '.json');
+  const r = await fetch(nombre + '.json?v=' + VERSION);
   if (!r.ok) throw new Error('falta ' + nombre + ' (' + r.status + ')');
   const contar = new TransformStream({ transform(trozo, salida) {
     recibido += trozo.byteLength;
