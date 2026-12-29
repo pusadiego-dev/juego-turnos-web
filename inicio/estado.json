@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T12:11:52+00:00",
+ "actualizado": "2026-12-29T12:43:18+00:00",
  "partes": [
   {
    "id": "salida",
@@ -28,7 +28,7 @@
    "estado": "probar",
    "ruta": "rondas/",
    "foto": "asalto.png",
-   "hay": "Las 100 cartas por turnos de oficio, con la pantalla nueva.",
+   "hay": "Cartas simplificadas, cuatro huecos que se ordenan solos, turno cedido y vida por colores.",
    "falta": "Pasarlo a la carretera cuando te convenza. Vida y daño de la banda son provisionales."
   },
   {
