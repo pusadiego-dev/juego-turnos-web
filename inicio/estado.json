@@ -1,6 +1,16 @@
 {
- "actualizado": "2026-12-29T23:13:24+00:00",
+ "actualizado": "2026-12-29T23:32:49+00:00",
  "partes": [
+  {
+   "id": "partida",
+   "nombre": "Partida seguida",
+   "tema": "Partida seguida",
+   "estado": "probar",
+   "ruta": "partida/",
+   "foto": "partida.png",
+   "hay": "Todo unido, de La Salida a Villarraso: carretera con paradas en los cruces, asalto por turnos, tiendas, pueblos, posada y tres jefes. Lo que compras, saqueas y mejoras va contigo. Se guarda sola. Hay una huida corta para probarla entera.",
+   "falta": "Que la juegues y digas si cuesta demasiado o poco. Faltan los colgantes de retrovisor y jugar online."
+  },
   {
    "id": "salida",
    "nombre": "Pantalla de inicio",
