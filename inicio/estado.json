@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T22:38:10+00:00",
+ "actualizado": "2026-12-29T22:58:33+00:00",
  "partes": [
   {
    "id": "salida",
@@ -38,7 +38,7 @@
    "estado": "probar",
    "ruta": "turnos/",
    "foto": "turnos.png",
-   "hay": "El mismo asalto con cuatro cambios: una carta por turno en orden fijo, pasan 2 de maná como mucho, enemigos con menos vida y menos cartas con combo al empezar.",
+   "hay": "Una carta por turno en orden fijo, con las caras de quienes siguen en la ronda arriba. Pasan 2 de maná como mucho, los enemigos tienen menos vida y las señales del principio encajan en círculo.",
    "falta": "Que lo compares con el asalto de siempre y digas con qué reglas te quedas."
   },
   {
