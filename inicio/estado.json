@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T11:57:31+00:00",
+ "actualizado": "2026-12-29T12:11:52+00:00",
  "partes": [
   {
    "id": "salida",
@@ -35,11 +35,11 @@
    "id": "pueblo",
    "nombre": "Pueblo abandonado con hordas",
    "tema": "Pueblo con hordas",
-   "estado": "cambiando",
-   "ruta": "parada/",
+   "estado": "probar",
+   "ruta": "pueblo/",
    "foto": "pueblo.png",
-   "hay": "La parada a pie anterior, que sirve de base.",
-   "falta": "El pueblo nuevo, con sus hordas y jefes."
+   "hay": "Saqueas cuatro edificios y aguantas hordas tú solo, cambiando de personaje. Hay siete tipos de enemigo, cuatro minijefes y La Excavadora.",
+   "falta": "La Campanera, el pueblo pequeño, jugar con amigos y unirlo a la carretera."
   },
   {
    "id": "paradas",
@@ -59,6 +59,11 @@
   }
  ],
  "antiguas": [
+  {
+   "id": "parada",
+   "nombre": "Parada a pie con compañeros, la base del pueblo",
+   "ruta": "parada/"
+  },
   {
    "id": "asalto",
    "nombre": "Asalto antiguo, con 18 cartas",
