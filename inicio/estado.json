@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T13:14:33+00:00",
+ "actualizado": "2026-12-29T13:15:38+00:00",
  "partes": [
   {
    "id": "salida",
@@ -123,10 +123,12 @@
    "nota": "Escalera dentro de los cuatro edificios. Arriba puedes pegar a los tiradores, disparar a la calle y saltar abajo."
   },
   "541ec4f8-3e16-48a0-b742-325dccfb9ef8": {
-   "estado": "en marcha"
+   "estado": "hecha",
+   "nota": "La carta se queda en el hueco donde la sueltas. Si la sueltas en la carretera, va sola donde mejor encaja."
   },
   "df488cc2-04df-44d9-b0d3-5a4f5a22f41f": {
-   "estado": "en marcha"
+   "estado": "hecha",
+   "nota": "Las cartas de quien no tiene el turno se ven apagadas. Las que encajan conservan su marca encendida."
   }
  }
 }
