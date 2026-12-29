@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T21:31:34+00:00",
+ "actualizado": "2026-12-29T21:36:43+00:00",
  "partes": [
   {
    "id": "salida",
@@ -56,7 +56,7 @@
    "nombre": "Posada",
    "tema": "Posada",
    "estado": "probar",
-   "hay": "Tahúr, masaje o cama para cada personaje, equiparse, ver el camino y pasar 8 horas.",
+   "hay": "Tahúr con las cartas nuevas, que también mejora las del mazo; masaje, cama, equiparse, ver el camino y pasar 8 horas.",
    "falta": "Que cartas, estadísticas y armas cuenten en la carretera, el asalto y el pueblo. Y jugarla online.",
    "ruta": "paradas/?posada",
    "foto": "posada.png"
