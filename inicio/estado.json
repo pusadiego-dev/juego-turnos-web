@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T12:43:18+00:00",
+ "actualizado": "2026-12-29T13:07:03+00:00",
  "partes": [
   {
    "id": "salida",
@@ -35,11 +35,11 @@
    "id": "pueblo",
    "nombre": "Pueblo abandonado con hordas",
    "tema": "Pueblo con hordas",
-   "estado": "probar",
+   "estado": "cambiando",
    "ruta": "pueblo/",
    "foto": "pueblo.png",
-   "hay": "Saqueas cuatro edificios y aguantas hordas tú solo, cambiando de personaje. Hay siete tipos de enemigo, cuatro minijefes y La Excavadora.",
-   "falta": "La Campanera, el pueblo pequeño, jugar con amigos y unirlo a la carretera."
+   "hay": "Se puede jugar la versión anterior.",
+   "falta": "Compañeros, menú de personajes, tejados y pantalla nueva, en marcha."
   },
   {
    "id": "paradas",
@@ -85,5 +85,33 @@
    "ruta": ""
   }
  ],
- "mejoras": {}
+ "mejoras": {
+  "a682fbe7-518b-474d-97b0-8c60ea894c2a": {
+   "estado": "en marcha"
+  },
+  "500ff3ca-6750-44a7-894b-55f1a1c3c638": {
+   "estado": "en marcha"
+  },
+  "34d741be-2e20-4e08-8b4a-a50dbec0f13c": {
+   "estado": "en marcha"
+  },
+  "d5f0aa38-0eb1-4a8c-ba5f-34ae476b68c2": {
+   "estado": "en marcha"
+  },
+  "e3523e00-a899-4341-9e0d-9d1d6290b5a4": {
+   "estado": "en marcha"
+  },
+  "65645e3d-fbf1-474d-8435-61a5bad13836": {
+   "estado": "en marcha"
+  },
+  "7af8bd60-58a6-49df-9ef1-43b49aaf49a9": {
+   "estado": "en marcha"
+  },
+  "a5451a9c-9ce2-4375-9e86-87efc9d33ce9": {
+   "estado": "en marcha"
+  },
+  "a5b57724-ace0-43bf-905e-5084c5a68a5d": {
+   "estado": "en marcha"
+  }
+ }
 }
