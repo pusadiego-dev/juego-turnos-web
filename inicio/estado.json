@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T15:10:22+00:00",
+ "actualizado": "2026-12-29T15:15:52+00:00",
  "partes": [
   {
    "id": "salida",
@@ -8,8 +8,8 @@
    "estado": "probar",
    "ruta": "salida/",
    "foto": "salida.png",
-   "hay": "Eliges vehículo y personajes, y sales a la carretera. Es la versión de este mediodía.",
-   "falta": "La nueva, con tus dos bocetos: se está haciendo."
+   "hay": "Tus dos pantallas: vehículos con dificultad e iconos, y personajes por oficio (3 por tipo). El vehículo espera en el arcén, se llena y sale a la carretera sin corte.",
+   "falta": "Jugar con amigos y más caras distintas."
   },
   {
    "id": "carretera",
