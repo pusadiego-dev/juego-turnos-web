@@ -144,6 +144,8 @@ let est = {partes: [], antiguas: [], mejoras: {}};
 const todas = () => est.partes.concat(est.antiguas);
 const temas = () => [...new Set(est.partes.map(p => p.tema).concat('General', Mejoras.lista().map(m => m.tema)))];
 const hecho = m => est.mejoras[m.id] || {};
+// Las que Claude ya tiene en marcha o ha terminado salen de la lista.
+const pendiente = m => !hecho(m).estado;
 
 let reloj;
 function nota(texto, mal) {
@@ -158,7 +160,7 @@ function ponerTemas(sel, valor) {
 
 function pintarPartes() {
   $('lp').replaceChildren(...est.partes.map(p => {
-    const n = Mejoras.lista().filter(m => m.tema === p.tema && hecho(m).estado !== 'hecha').length;
+    const n = Mejoras.lista().filter(m => m.tema === p.tema && pendiente(m)).length;
     const bo = el('div', {className: 'bo'});
     if (p.ruta != null) bo.append(el('button', {className: 'pri', textContent: 'Jugar', onclick: () => location.hash = 'jugar/' + p.id}));
     if (n) bo.append(el('button', {className: 'sin', textContent: n === 1 ? '1 mejora apuntada' : n + ' mejoras apuntadas', onclick: () => document.querySelector(`[data-tema="${CSS.escape(p.tema)}"]`)?.scrollIntoView()}));
@@ -173,16 +175,17 @@ function pintarPartes() {
 
 function fila(m) {
   const h = hecho(m), fin = h.estado === 'hecha';
-  const caja = fin ? el('span', {className: 'tic'}) : el('input', {type: 'checkbox', checked: m.marcada, id: 'm-' + m.id, ariaLabel: 'Quiero que se haga: ' + m.texto.slice(0, 80),
+  const curso = h.estado === 'en marcha';
+  const caja = fin ? el('span', {className: 'tic'}) : curso ? el('span') : el('input', {type: 'checkbox', checked: m.marcada, id: 'm-' + m.id, ariaLabel: 'Quiero que se haga: ' + m.texto.slice(0, 80),
     onchange: e => { Mejoras.cambiar(m.id, {marcada: e.target.checked}); }});
   const donde = todas().find(p => p.id === m.donde);
   const pie = el('div', {className: 'pie'}, el('span', {textContent: new Date(m.creada).toLocaleString('es-ES', {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'}) + (donde ? ', jugando a ' + donde.nombre : '')}));
   if (h.estado === 'en marcha') pie.append(el('b', {className: 'cambiando', textContent: 'Claude está con ella'}));
   if (m.sucio && Mejoras.sesion()) pie.append(el('span', {textContent: 'Sin subir todavía'}));
   if (fin) pie.append(el('button', {className: 'sin', textContent: 'Sigue sin estar bien', onclick: () => { $('ntx').value = 'Sigue sin estar bien: ' + m.texto; ponerTemas($('nte'), m.tema); $('ntx').focus(); $('ntx').scrollIntoView({block: 'center'}); }}));
-  else pie.append(el('button', {className: 'sin', textContent: 'Cambiar', onclick: () => editar(m)}));
+  else if (!curso) pie.append(el('button', {className: 'sin', textContent: 'Cambiar', onclick: () => editar(m)}));
   pie.append(el('button', {className: 'sin', textContent: 'Borrar', onclick: () => borrar(m)}));
-  const texto = el(fin ? 'p' : 'label', {className: 'tx', textContent: m.texto}); if (!fin) { texto.htmlFor = 'm-' + m.id; texto.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer;display:block'; }
+  const texto = el(fin || curso ? 'p' : 'label', {className: 'tx', textContent: m.texto}); if (!fin && !curso) { texto.htmlFor = 'm-' + m.id; texto.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer;display:block'; }
   const cuerpo = el('div', {}, texto, h.nota ? el('p', {className: 'probar', textContent: h.nota}) : null, pie);
   const f = el('div', {className: 'mej' + (fin ? ' hecha' : '')}, caja, cuerpo);
   if (m.foto) {
@@ -203,10 +206,10 @@ function grupos(caja, lista, marcar) {
   }).filter(Boolean));
 }
 function pintarMejoras() {
-  const l = Mejoras.lista(), por = l.filter(m => hecho(m).estado !== 'hecha'), he = l.filter(m => hecho(m).estado === 'hecha'), ma = por.filter(m => m.marcada);
+  const l = Mejoras.lista(), por = l.filter(pendiente), he = l.filter(m => !pendiente(m)), nh = he.filter(m => hecho(m).estado === 'hecha').length, ma = por.filter(m => m.marcada);
   grupos($('lm'), por, true);
-  if (!por.length) $('lm').append(el('p', {className: 'gris', style: 'margin-top:26px', textContent: 'Todavía no hay ninguna. Entra a una prueba, pulsa el botón amarillo y apunta lo que cambiarías.'}));
-  $('dhe').hidden = !he.length; $('she').textContent = he.length === 1 ? '1 mejora hecha' : he.length + ' mejoras hechas'; grupos($('lh'), he, false);
+  if (!por.length) $('lm').append(el('p', {className: 'gris', style: 'margin-top:26px', textContent: (l.length ? 'No queda ninguna pendiente.' : 'Todavía no hay ninguna.') + ' Entra a una prueba, pulsa el botón amarillo y apunta lo que cambiarías.'}));
+  $('dhe').hidden = !he.length; $('she').textContent = 'Ver las que ya no están pendientes: ' + [he.length - nh ? (he.length - nh) + ' en marcha' : '', nh ? nh + (nh === 1 ? ' hecha' : ' hechas') : ''].filter(Boolean).join(' y '); grupos($('lh'), he, false);
   $('cu').textContent = por.length || '';
   $('barra').hidden = !ma.length; $('tbar').textContent = ma.length === 1 ? 'Has marcado 1 mejora.' : 'Has marcado ' + ma.length + ' mejoras.';
   ponerTemas($('nte'));
@@ -236,7 +239,7 @@ $('fbo').onsubmit = e => { e.preventDefault(); Mejoras.borrar(enMano.id); $('dbo
 $('bca').onclick = () => $('dbo').close();
 $('grande').onclick = () => $('grande').close();
 $('cop').onclick = async () => {
-  const l = Mejoras.lista().filter(m => m.marcada && hecho(m).estado !== 'hecha');
+  const l = Mejoras.lista().filter(m => m.marcada && pendiente(m));
   const local = l.some(m => m.sucio);
   // Lo que Claude aún no puede leer del servidor viaja entero en el mensaje.
   const texto = 'Haz las mejoras que he marcado en el menú.' + (local ? '\n' + temas().map(t => { const x = l.filter(m => m.tema === t); return x.length ? '\n' + t + '\n' + x.map(m => '- ' + m.texto).join('\n') : ''; }).filter(Boolean).join('\n') : ` Son ${l.length}.`);
