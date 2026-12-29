@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T21:47:47+00:00",
+ "actualizado": "2026-12-29T22:38:10+00:00",
  "partes": [
   {
    "id": "salida",
@@ -30,6 +30,16 @@
    "foto": "asalto.png",
    "hay": "Reglas, nombres y cartas nuevas, combos como un puzle, enemigos con habilidades, tres jefes y un viaje de seis asaltos con premios, mejoras y álbum",
    "falta": "Que juegues con los tres vehículos y digas qué cambiar. Todavía no sale en la carretera ni online"
+  },
+  {
+   "id": "turnos",
+   "nombre": "Asalto por turnos, a prueba",
+   "tema": "Asalto por turnos",
+   "estado": "probar",
+   "ruta": "turnos/",
+   "foto": "turnos.png",
+   "hay": "El mismo asalto con cuatro cambios: una carta por turno en orden fijo, pasan 2 de maná como mucho, enemigos con menos vida y menos cartas con combo al empezar.",
+   "falta": "Que lo compares con el asalto de siempre y digas con qué reglas te quedas."
   },
   {
    "id": "pueblo",
