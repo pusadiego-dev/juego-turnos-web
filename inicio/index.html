@@ -133,7 +133,7 @@ dialog form{display:grid;gap:14px}
 <dialog id="grande"><img id="gim" alt="Imagen guardada de la partida"></dialog>
 <div id="nota" role="status" hidden></div>
 
-<script src="pausa.js?v=2"></script>
+<script src="pausa.js?v=3"></script>
 <script src="mejoras.js?v=2"></script>
 <script>
 {
@@ -165,7 +165,7 @@ function pintarPartes() {
     if (p.ruta != null) bo.append(el('button', {className: 'pri', textContent: 'Jugar', onclick: () => location.hash = 'jugar/' + p.id}));
     if (n) bo.append(el('button', {className: 'sin', textContent: n === 1 ? '1 mejora apuntada' : n + ' mejoras apuntadas', onclick: () => document.querySelector(`[data-tema="${CSS.escape(p.tema)}"]`)?.scrollIntoView()}));
     return el('article', {className: 'parte'},
-      p.foto ? el('img', {className: 'im', src: 'img/' + p.foto, alt: ''}) : el('div', {className: 'nada'}),
+      p.foto ? el('img', {className: 'im', src: 'img/' + p.foto + '?t=' + encodeURIComponent(est.actualizado), alt: ''}) : el('div', {className: 'nada'}),
       el('div', {}, el('h3', {textContent: p.nombre}), el('p', {className: 'est ' + p.estado, textContent: ESTADOS[p.estado] || p.estado}),
         el('p', {textContent: p.hay}), p.falta ? el('p', {className: 'gris', textContent: 'Falta: ' + p.falta}) : null), bo);
   }));
@@ -206,10 +206,10 @@ function grupos(caja, lista, marcar) {
   }).filter(Boolean));
 }
 function pintarMejoras() {
-  const l = Mejoras.lista(), por = l.filter(pendiente), he = l.filter(m => !pendiente(m)), nh = he.filter(m => hecho(m).estado === 'hecha').length, ma = por.filter(m => m.marcada);
+  const l = Mejoras.lista(), por = l.filter(pendiente), he = l.filter(m => hecho(m).estado === 'en marcha'), ma = por.filter(m => m.marcada);
   grupos($('lm'), por, true);
   if (!por.length) $('lm').append(el('p', {className: 'gris', style: 'margin-top:26px', textContent: (l.length ? 'No queda ninguna pendiente.' : 'Todavía no hay ninguna.') + ' Entra a una prueba, pulsa el botón amarillo y apunta lo que cambiarías.'}));
-  $('dhe').hidden = !he.length; $('she').textContent = 'Ver las que ya no están pendientes: ' + [he.length - nh ? (he.length - nh) + ' en marcha' : '', nh ? nh + (nh === 1 ? ' hecha' : ' hechas') : ''].filter(Boolean).join(' y '); grupos($('lh'), he, false);
+  $('dhe').hidden = !he.length; $('she').textContent = he.length === 1 ? 'Ver la que está haciendo Claude' : 'Ver las ' + he.length + ' que está haciendo Claude'; grupos($('lh'), he, false);
   $('cu').textContent = por.length || '';
   $('barra').hidden = !ma.length; $('tbar').textContent = ma.length === 1 ? 'Has marcado 1 mejora.' : 'Has marcado ' + ma.length + ' mejoras.';
   ponerTemas($('nte'));
@@ -255,7 +255,7 @@ function ruta() {
   actual = p || null;
   $('juego').hidden = !p; $('menu').hidden = !!p; document.body.classList.toggle('jugando', !!p);
   document.title = p ? p.nombre + ' | Huida a Villarraso' : 'Huida a Villarraso: menú de pruebas';
-  if (p) { Pausa.abrir($('marco'), '../' + p.ruta, apuntar); }
+  if (p) { Pausa.abrir($('marco'), '../' + p.ruta + '?t=' + Date.now(), apuntar); }
   else { if (document.fullscreenElement) document.exitFullscreen(); Pausa.cerrar($('marco')); pintar(); scrollTo(0, 0); }
 }
 async function apuntar() {

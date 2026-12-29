@@ -36,7 +36,7 @@ const Pausa = (() => {
       // Se engancha en cuanto existe la página, antes de que arranque el motor.
       vigia = setInterval(() => {
         const w = marco.contentWindow;
-        if (!w || w.location.href.split(/[?#]/)[0] !== meta || !w.document.documentElement) return;
+        if (!w || w.location.href !== meta || !w.document.documentElement) return;
         if (ficha && ficha.w.document === w.document && ficha.doc === w.document) return;
         ficha = preparar(w, alPulsar);
         ficha.doc = w.document;

@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T13:19:51+00:00",
+ "actualizado": "2026-12-29T15:10:07+00:00",
  "partes": [
   {
    "id": "salida",
@@ -8,8 +8,8 @@
    "estado": "probar",
    "ruta": "salida/",
    "foto": "salida.png",
-   "hay": "Eliges vehículo y personajes, y sales a la carretera.",
-   "falta": "Multijugador, más caras y que los objetos sirvan de algo."
+   "hay": "Eliges vehículo y personajes, y sales a la carretera. Es la versión de este mediodía.",
+   "falta": "La nueva, con tus dos bocetos: se está haciendo."
   },
   {
    "id": "carretera",
@@ -19,7 +19,7 @@
    "ruta": "carretera/",
    "foto": "carretera.png",
    "hay": "Conduces coche, moto o sidecar tú solo, con cruces y asaltos.",
-   "falta": "Usa todavía el asalto antiguo. Las paradas solo salen en el mapa."
+   "falta": "El asalto nuevo: todavía sale el antiguo. Las paradas solo se ven en el mapa."
   },
   {
    "id": "rondas",
@@ -28,7 +28,7 @@
    "estado": "probar",
    "ruta": "rondas/",
    "foto": "asalto.png",
-   "hay": "Cartas simplificadas, cuatro huecos que se ordenan solos, turno cedido y vida por colores.",
+   "hay": "Cartas simplificadas, cuatro huecos y tú eliges en cuál va cada una. Las cartas de quien no juega salen apagadas.",
    "falta": "Pasarlo a la carretera cuando te convenza. Vida y daño de la banda son provisionales."
   },
   {
