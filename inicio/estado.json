@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T13:13:55+00:00",
+ "actualizado": "2026-12-29T13:14:33+00:00",
  "partes": [
   {
    "id": "salida",
@@ -35,11 +35,11 @@
    "id": "pueblo",
    "nombre": "Pueblo abandonado con hordas",
    "tema": "Pueblo con hordas",
-   "estado": "cambiando",
+   "estado": "probar",
    "ruta": "pueblo/",
    "foto": "pueblo.png",
-   "hay": "Se puede jugar la versión anterior.",
-   "falta": "Compañeros, menú de personajes, tejados y pantalla nueva, en marcha."
+   "hay": "Compañeros que juegan solos, menú circular, E para todo, tejados, inventario y pantalla nueva.",
+   "falta": "Jugarlo online, el enlace con la carretera y el segundo jefe."
   },
   {
    "id": "paradas",
@@ -87,31 +87,40 @@
  ],
  "mejoras": {
   "a682fbe7-518b-474d-97b0-8c60ea894c2a": {
-   "estado": "en marcha"
+   "estado": "hecha",
+   "nota": "La E lo hace todo y sale encima de lo que vas a usar. Lo demás que tienes cerca lleva un punto: muévete o míralo para elegirlo."
   },
   "500ff3ca-6750-44a7-894b-55f1a1c3c638": {
-   "estado": "en marcha"
+   "estado": "hecha",
+   "nota": "Los compañeros saquean, pelean y reaniman solos. La R los manda a defender el vehículo y otra R los suelta. Menú circular a cámara lenta, con la cámara yendo a cada uno."
   },
   "34d741be-2e20-4e08-8b4a-a50dbec0f13c": {
-   "estado": "en marcha"
+   "estado": "hecha",
+   "nota": "Flechas en el borde para los enemigos, calavera blanca para minijefes y roja para el jefe."
   },
   "d5f0aa38-0eb1-4a8c-ba5f-34ae476b68c2": {
-   "estado": "en marcha"
+   "estado": "hecha",
+   "nota": "Dibujo del vehículo desde arriba: cada pieza va de verde a amarillo, naranja y rojo, y rota queda negra."
   },
   "e3523e00-a899-4341-9e0d-9d1d6290b5a4": {
-   "estado": "en marcha"
+   "estado": "hecha",
+   "nota": "Rueda: zoom. Rueda apretada: girar la cámara. Tab: elegir personaje."
   },
   "65645e3d-fbf1-474d-8435-61a5bad13836": {
-   "estado": "en marcha"
+   "estado": "hecha",
+   "nota": "Ficha nueva en tu orden, inventario con la I a cámara lenta y los demás a la derecha en pequeño, con el icono de su oficio."
   },
   "7af8bd60-58a6-49df-9ef1-43b49aaf49a9": {
-   "estado": "en marcha"
+   "estado": "hecha",
+   "nota": "Registrar baja de unos 4 segundos a 1; caja fuerte y desguace, de 8 a menos de 3."
   },
   "a5451a9c-9ce2-4375-9e86-87efc9d33ce9": {
-   "estado": "en marcha"
+   "estado": "hecha",
+   "nota": "Calavera en su cara y sobre el cuerpo, con la E para reanimar y los segundos que le quedan."
   },
   "a5b57724-ace0-43bf-905e-5084c5a68a5d": {
-   "estado": "en marcha"
+   "estado": "hecha",
+   "nota": "Escalera dentro de los cuatro edificios. Arriba puedes pegar a los tiradores, disparar a la calle y saltar abajo."
   },
   "541ec4f8-3e16-48a0-b742-325dccfb9ef8": {
    "estado": "en marcha"
