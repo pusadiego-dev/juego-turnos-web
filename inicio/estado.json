@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T21:46:50+00:00",
+ "actualizado": "2026-12-29T21:47:47+00:00",
  "partes": [
   {
    "id": "salida",
@@ -8,7 +8,7 @@
    "estado": "probar",
    "ruta": "salida/",
    "foto": "salida.png",
-   "hay": "Tus dos pantallas: vehículos con dificultad e iconos, y personajes por oficio (3 por tipo). El vehículo espera en el arcén, se llena y sale a la carretera sin corte.",
+   "hay": "Tus dos pantallas: vehículos con dificultad e iconos, y personajes por oficio (3 por tipo). Desde aquí sale la huida entera: carretera, pueblo y etapa siguiente, hasta Villarraso.",
    "falta": "Jugar con amigos y más caras distintas."
   },
   {
@@ -18,8 +18,8 @@
    "estado": "probar",
    "ruta": "carretera/",
    "foto": "carretera.png",
-   "hay": "Conduces coche, moto o sidecar tú solo, con cruces y asaltos.",
-   "falta": "El asalto nuevo: todavía sale el antiguo. Las paradas solo se ven en el mapa."
+   "hay": "Tres etapas con su bioma: campos, desierto (arena y tormentas) y montaña (hielo y niebla), cada una con su banda. Al llegar al final entras en el pueblo de esa etapa y sigues a la siguiente.",
+   "falta": "El asalto nuevo y los jefes de carretera: todavía sale el asalto antiguo. Las paradas solo se ven en el mapa."
   },
   {
    "id": "rondas",
@@ -38,8 +38,8 @@
    "estado": "probar",
    "ruta": "pueblo/",
    "foto": "pueblo.png",
-   "hay": "Compañeros que juegan solos, menú circular, E para todo, tejados, inventario y pantalla nueva.",
-   "falta": "Jugarlo online, el enlace con la carretera y el segundo jefe."
+   "hay": "Un pueblo por etapa, con enemigos nuevos en el desierto y la montaña, y el segundo jefe, La Campanera, en el desierto. Se llega desde la carretera o se elige la etapa aquí.",
+   "falta": "Jugarlo online, el pueblo pequeño a mitad de etapa y ajustar la dificultad cuando lo juegues."
   },
   {
    "id": "paradas",
