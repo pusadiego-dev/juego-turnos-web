@@ -1,24 +1,84 @@
 {
- "actualizado": "2026-12-29T13:00:00+01:00",
+ "actualizado": "2026-12-29T11:57:31+00:00",
  "partes": [
-  {"id": "salida", "nombre": "Pantalla de inicio", "tema": "Pantalla de inicio", "estado": "probar", "ruta": "salida/", "foto": "salida.png",
-   "hay": "Eliges vehículo y personajes, y sales a la carretera.", "falta": "Multijugador, más caras y que los objetos sirvan de algo."},
-  {"id": "carretera", "nombre": "Carretera", "tema": "Carretera", "estado": "probar", "ruta": "carretera/", "foto": "carretera.png",
-   "hay": "Conduces coche, moto o sidecar tú solo, con cruces y asaltos.", "falta": "Usa todavía el asalto antiguo. Las paradas solo salen en el mapa."},
-  {"id": "rondas", "nombre": "Asalto", "tema": "Asalto", "estado": "cambiando", "ruta": "rondas/", "foto": "asalto.png",
-   "hay": "Las 100 cartas, los tres vehículos y tres bandas.", "falta": "Los turnos por oficio y la pantalla nueva que pediste."},
-  {"id": "pueblo", "nombre": "Pueblo abandonado con hordas", "tema": "Pueblo con hordas", "estado": "cambiando", "ruta": "parada/", "foto": "pueblo.png",
-   "hay": "La parada a pie anterior, que sirve de base.", "falta": "El pueblo nuevo, con sus hordas y jefes."},
-  {"id": "paradas", "nombre": "Garaje, gasolinera, supermercado y autostop", "tema": "Las demás paradas", "estado": "disenada",
-   "hay": "Están en el documento de diseño.", "falta": "Todo lo jugable."},
-  {"id": "posada", "nombre": "Posada", "tema": "Posada", "estado": "disenada",
-   "hay": "Está en el documento de diseño.", "falta": "Todo lo jugable."}
+  {
+   "id": "salida",
+   "nombre": "Pantalla de inicio",
+   "tema": "Pantalla de inicio",
+   "estado": "probar",
+   "ruta": "salida/",
+   "foto": "salida.png",
+   "hay": "Eliges vehículo y personajes, y sales a la carretera.",
+   "falta": "Multijugador, más caras y que los objetos sirvan de algo."
+  },
+  {
+   "id": "carretera",
+   "nombre": "Carretera",
+   "tema": "Carretera",
+   "estado": "probar",
+   "ruta": "carretera/",
+   "foto": "carretera.png",
+   "hay": "Conduces coche, moto o sidecar tú solo, con cruces y asaltos.",
+   "falta": "Usa todavía el asalto antiguo. Las paradas solo salen en el mapa."
+  },
+  {
+   "id": "rondas",
+   "nombre": "Asalto",
+   "tema": "Asalto",
+   "estado": "probar",
+   "ruta": "rondas/",
+   "foto": "asalto.png",
+   "hay": "Las 100 cartas por turnos de oficio, con la pantalla nueva.",
+   "falta": "Pasarlo a la carretera cuando te convenza. Vida y daño de la banda son provisionales."
+  },
+  {
+   "id": "pueblo",
+   "nombre": "Pueblo abandonado con hordas",
+   "tema": "Pueblo con hordas",
+   "estado": "cambiando",
+   "ruta": "parada/",
+   "foto": "pueblo.png",
+   "hay": "La parada a pie anterior, que sirve de base.",
+   "falta": "El pueblo nuevo, con sus hordas y jefes."
+  },
+  {
+   "id": "paradas",
+   "nombre": "Garaje, gasolinera, supermercado y autostop",
+   "tema": "Las demás paradas",
+   "estado": "disenada",
+   "hay": "Están en el documento de diseño.",
+   "falta": "Todo lo jugable."
+  },
+  {
+   "id": "posada",
+   "nombre": "Posada",
+   "tema": "Posada",
+   "estado": "disenada",
+   "hay": "Está en el documento de diseño.",
+   "falta": "Todo lo jugable."
+  }
  ],
  "antiguas": [
-  {"id": "asalto", "nombre": "Asalto antiguo, con 18 cartas", "ruta": "asalto/"},
-  {"id": "nuevo", "nombre": "Viaje corto con oleadas y jefe", "ruta": "nuevo/"},
-  {"id": "coche", "nombre": "Juego del coche por turnos, el que probasteis los cuatro", "ruta": "coche/"},
-  {"id": "calle", "nombre": "La calle cortada", "ruta": ""}
+  {
+   "id": "asalto",
+   "nombre": "Asalto antiguo, con 18 cartas",
+   "ruta": "asalto/"
+  },
+  {
+   "id": "nuevo",
+   "nombre": "Viaje corto con oleadas y jefe",
+   "ruta": "nuevo/"
+  },
+  {
+   "id": "coche",
+   "nombre": "Juego del coche por turnos, el que probasteis los cuatro",
+   "ruta": "coche/"
+  },
+  {
+   "id": "calle",
+   "nombre": "La calle cortada",
+   "ruta": ""
+  }
  ],
  "mejoras": {}
 }
