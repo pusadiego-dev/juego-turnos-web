@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T21:28:52+00:00",
+ "actualizado": "2026-12-29T21:31:34+00:00",
  "partes": [
   {
    "id": "salida",
@@ -46,7 +46,7 @@
    "nombre": "Garaje, gasolinera, supermercado y autostop",
    "tema": "Las demás paradas",
    "estado": "probar",
-   "hay": "Las cuatro pantallas con dinero, chatarra y maletero, y puedes deshacer hasta que pulsas Listo.",
+   "hay": "Las cuatro pantallas, con precios y mejoras distintos en llanura, desierto y montaña. Arriba cambias de bioma.",
    "falta": "Conectarlas con la carretera y jugarlas online. Los precios son provisionales.",
    "ruta": "paradas/",
    "foto": "paradas.png"
