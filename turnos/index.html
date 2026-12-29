@@ -29,7 +29,7 @@ progress::-moz-progress-bar { background: #f2cc8f; }
 <script src="index.js"></script>
 <script>
 {
-const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":33742688,"index.wasm":37695054},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":33745040,"index.wasm":37695054},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 // Bytes de cada archivo empaquetado; los rellena web/exportar.sh.
 // El coste depende de los puntos que se dibujan. En ventanas grandes se dibuja con
 // menos puntos y el navegador lo agranda; si aun así va lento, se bajan un poco más.
@@ -59,9 +59,9 @@ function vigilarRitmo() {
   };
   requestAnimationFrame(contar);
 }
-const PESOS = {'index.wasm': 12529900, 'index.pck': 44077676};
+const PESOS = {'index.wasm': 12529900, 'index.pck': 44080688};
 // Cambia con cada versión, para que el navegador no use archivos guardados de la anterior.
-const VERSION = '0c6b639c';
+const VERSION = '557f5e6f';
 const estado = document.getElementById('estado');
 const barra = document.getElementById('barra');
 const total = Object.values(PESOS).reduce((a, b) => a + b, 0);
