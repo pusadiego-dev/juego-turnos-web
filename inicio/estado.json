@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T13:07:03+00:00",
+ "actualizado": "2026-12-29T13:13:55+00:00",
  "partes": [
   {
    "id": "salida",
@@ -111,6 +111,12 @@
    "estado": "en marcha"
   },
   "a5b57724-ace0-43bf-905e-5084c5a68a5d": {
+   "estado": "en marcha"
+  },
+  "541ec4f8-3e16-48a0-b742-325dccfb9ef8": {
+   "estado": "en marcha"
+  },
+  "df488cc2-04df-44d9-b0d3-5a4f5a22f41f": {
    "estado": "en marcha"
   }
  }
