@@ -73,7 +73,7 @@ label>span{display:block;font-size:15px;color:var(--l);margin-bottom:3px}
 .foto img{width:100%;display:block}
 .barra{position:sticky;bottom:0;background:var(--a);color:var(--n);padding-block:12px;font-weight:700}
 .barra .an{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
-.barra button{background:var(--n);color:var(--h)}
+.barra .an>span:last-child{display:flex;flex-wrap:wrap;gap:8px}.barra button{background:var(--n);color:var(--h)}
 /* Partida */
 #juego{position:fixed;inset:0;background:var(--n);z-index:5}
 #juego iframe{width:100%;height:100%;border:0;display:block}
@@ -114,7 +114,7 @@ dialog form{display:grid;gap:14px}
 <div id="lm"></div>
 <details id="dhe" hidden><summary id="she"></summary><div id="lh"></div></details>
 <p class="gris" id="pie" style="margin-top:26px;font-size:15px"></p></div></section>
-<div class="barra" id="barra" hidden><div class="an"><span id="tbar"></span><button id="cop">Copiar el encargo para el chat</button></div></div>
+<div class="barra" id="barra" hidden><div class="an"><span id="tbar"></span><span><button id="ent">Entrar para que las vea Claude</button> <button id="cop">Copiar el encargo para el chat</button></span></div></div>
 </main></div>
 
 <div id="juego" hidden><iframe id="marco" title="Prueba del juego"></iframe>
@@ -134,7 +134,7 @@ dialog form{display:grid;gap:14px}
 <div id="nota" role="status" hidden></div>
 
 <script src="pausa.js?v=2"></script>
-<script src="mejoras.js"></script>
+<script src="mejoras.js?v=2"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -211,7 +211,8 @@ function pintarMejoras() {
   $('barra').hidden = !ma.length; $('tbar').textContent = ma.length === 1 ? 'Has marcado 1 mejora.' : 'Has marcado ' + ma.length + ' mejoras.';
   ponerTemas($('nte'));
   const s = Mejoras.sesion();
-  $('acceso').hidden = !!s;
+  $('acceso').hidden = $('ent').hidden = !!s;
+  if (!s) $('tbar').textContent += ' De momento solo están en este navegador.';
   $('pie').replaceChildren(s ? 'La lista se guarda a nombre de ' + s.nombre + '. Las que marcas, con su imagen, se pueden leer sin clave para que Claude las vea: no pongas datos personales. ' : '');
   if (s) $('pie').append(el('button', {className: 'sin', textContent: 'Salir', onclick: () => Mejoras.salir()}));
 }
@@ -225,6 +226,7 @@ $('fent').onsubmit = async e => {
   if (r.error) nota(r.error, true); else { $('pin').value = ''; nota('Lista guardada en internet'); }
 };
 $('fnue').onsubmit = e => { e.preventDefault(); if (!$('ntx').value.trim()) return; if (Mejoras.crear({texto: $('ntx').value.trim(), tema: $('nte').value, donde: ''})) $('ntx').value = ''; };
+$('ent').onclick = () => { $('acceso').scrollIntoView({block: 'center'}); $('nom').focus({preventScroll: true}); };
 let enMano = null;
 function editar(m) { enMano = m; $('etx').value = m.texto; ponerTemas($('ete'), m.tema); $('ded').showModal(); }
 $('fed').onsubmit = e => { e.preventDefault(); if (!$('etx').value.trim()) return; Mejoras.cambiar(enMano.id, {texto: $('etx').value.trim(), tema: $('ete').value}); $('ded').close(); };
@@ -264,7 +266,7 @@ async function apuntar() {
 $('dfe').onclose = () => { Pausa.seguir(); $('marco').focus(); $('marco').contentWindow?.document.getElementById('canvas')?.focus(); };
 $('ffe').onsubmit = e => {
   e.preventDefault(); if (!$('ftx').value.trim()) return;
-  if (Mejoras.crear({texto: $('ftx').value.trim(), tema: $('fte').value, donde: actual.id, foto: captura && $('fcon').checked ? captura : null})) { $('dfe').close(); nota('Mejora apuntada'); }
+  if (Mejoras.crear({texto: $('ftx').value.trim(), tema: $('fte').value, donde: actual.id, foto: captura && $('fcon').checked ? captura : null})) { $('dfe').close(); nota(Mejoras.sesion() ? 'Mejora apuntada' : 'Apuntada solo en este navegador. Entra en el menú, en Mejoras, para que la vea Claude.'); }
 };
 $('ftx').onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('ffe').requestSubmit(); };
 $('fca').onclick = () => $('dfe').close();

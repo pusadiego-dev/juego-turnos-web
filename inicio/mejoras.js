@@ -25,20 +25,32 @@ const Mejoras = (() => {
     return {error: propio ? d.message : 'El servidor de la lista no responde todavía. Sigue guardada en este navegador.', red: !propio, fuera: propio && /Vuelve a entrar|de Diego/.test(d.message)};
   }
 
+  // Puede haber varias pestañas abiertas: antes de tocar nada se vuelve a leer lo guardado,
+  // para no pisar lo que haya apuntado otra.
+  function refrescar() { datos = leer('menu.mejoras', {}); }
+  addEventListener('storage', e => {
+    if (e.key === 'menu.mejoras') { refrescar(); avisar(); }
+    if (e.key === 'menu.sesion') { sesion = leer('menu.sesion', null); avisar(); }
+  });
+
   async function subir() {
+    refrescar();
     for (const m of Object.values(datos).filter(m => m.sucio)) {
-      const v = m.v;
       const r = m.borrada ? await pedir('mejora_borrar', {p_token: sesion.token, p_id: m.id})
         : await pedir('mejora_guardar', {p_token: sesion.token, p_id: m.id, p_tema: m.tema, p_texto: m.texto, p_donde: m.donde, p_marcada: m.marcada, p_creada: m.creada, ...(typeof m.foto === 'string' ? {p_foto: m.foto} : {})});
       if (r.error) return r;
+      if (!sesion) return {};
+      refrescar();
+      const hoy = datos[m.id];
       // Si ha cambiado mientras subía, se queda pendiente.
-      if (m.v !== v || datos[m.id] !== m) continue;
-      if (m.borrada) delete datos[m.id];
-      else { delete m.sucio; if (typeof m.foto === 'string') { fotos.set(m.id, m.foto); m.foto = true; } }
+      if (!hoy || hoy.v !== m.v) continue;
+      if (hoy.borrada) delete datos[m.id];
+      else { delete hoy.sucio; if (typeof hoy.foto === 'string') { fotos.set(m.id, hoy.foto); hoy.foto = true; } }
       guardar();
     }
     const r = await pedir('mejoras', {p_token: sesion.token});
-    if (r.error) return r;
+    if (r.error || !sesion) return r;
+    refrescar();
     const nuevos = {};
     for (const m of r.mejoras) nuevos[m.id] = m;
     for (const m of Object.values(datos)) if (m.sucio) nuevos[m.id] = m;
@@ -68,7 +80,7 @@ const Mejoras = (() => {
     sincronizar,
     crear({texto, tema, donde, foto}) {
       const m = {id: uuid(), tema, texto, donde, marcada: false, creada: new Date().toISOString(), foto: foto || false};
-      tocar(m); datos[m.id] = m;
+      refrescar(); tocar(m); datos[m.id] = m;
       if (!guardar()) {
         m.foto = false;
         if (guardar()) quejarse('No cabía la imagen: se ha guardado solo el texto.');
@@ -77,8 +89,8 @@ const Mejoras = (() => {
       avisar(); sincronizar(false); return true;
     },
     cambiar(id, c) { this.cambiarVarias([id], c); },
-    cambiarVarias(ids, c) { for (const id of ids) if (datos[id]) { Object.assign(datos[id], c); tocar(datos[id]); } guardar(); avisar(); sincronizar(false); },
-    borrar(id) { const m = datos[id]; if (!m) return; if (sesion) { m.borrada = true; tocar(m); } else delete datos[id]; guardar(); avisar(); sincronizar(false); },
+    cambiarVarias(ids, c) { refrescar(); for (const id of ids) if (datos[id]) { Object.assign(datos[id], c); tocar(datos[id]); } guardar(); avisar(); sincronizar(false); },
+    borrar(id) { refrescar(); const m = datos[id]; if (!m) return; if (sesion) { m.borrada = true; tocar(m); } else delete datos[id]; guardar(); avisar(); sincronizar(false); },
     async foto(m) {
       if (typeof m.foto === 'string') return m.foto;
       if (!fotos.has(m.id) && sesion) fotos.set(m.id, pedir('mejora_foto', {p_token: sesion.token, p_id: m.id}).then(r => { if (r.error) fotos.delete(m.id); return r.foto || null; }));
@@ -93,6 +105,7 @@ const Mejoras = (() => {
     },
     salir() {
       // Lo que ya está en el servidor se quita de aquí; lo pendiente se queda.
+      refrescar();
       for (const m of Object.values(datos)) if (!m.sucio) delete datos[m.id];
       guardar(); recordar(null); avisar();
     },
