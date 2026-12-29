@@ -56,7 +56,7 @@ const Pausa = (() => {
         p.width = Math.round(c.width * k); p.height = Math.round(c.height * k);
         const x = p.getContext('2d');
         f.foto = () => { try { x.drawImage(c, 0, 0, p.width, p.height); const s = p.toDataURL('image/jpeg', .72); if (!mejor || s.length > mejor.length) mejor = s; } catch {} };
-        await new Promise(r => { let n = 0; const paso = () => ++n > 2 ? r() : f.pedir(paso); f.pedir(paso); setTimeout(r, 500); });
+        await new Promise(r => { let n = 0; const paso = () => ++n > 2 ? r() : f.pedir(paso); f.pedir(paso); setTimeout(r, 1800); });
         f.foto = null;
         // Un lienzo todavía vacío da una imagen mínima.
         if (mejor && mejor.length < 6000) mejor = null;
