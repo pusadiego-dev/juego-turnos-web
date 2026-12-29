@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T15:37:37+00:00",
+ "actualizado": "2026-12-29T15:42:06+00:00",
  "partes": [
   {
    "id": "salida",
@@ -28,7 +28,7 @@
    "estado": "probar",
    "ruta": "rondas/",
    "foto": "asalto.png",
-   "hay": "Cartas simplificadas, cuatro huecos y tú eliges en cuál va cada una. Las cartas de quien no juega salen apagadas.",
+   "hay": "Huecos según el vehículo: 4 en la moto, 6 en el sidecar y 8 en el coche, con bandas cada vez más duras. Cada carta va al hueco que elijas.",
    "falta": "Pasarlo a la carretera cuando te convenza. Vida y daño de la banda son provisionales."
   },
   {
@@ -135,7 +135,8 @@
    "nota": "Las cartas de quien no tiene el turno se ven apagadas. Las que encajan conservan su marca encendida."
   },
   "a0d393f1-3040-49f9-94d6-5f07a18b5076": {
-   "estado": "en marcha"
+   "estado": "hecha",
+   "nota": "La moto tiene 4 huecos, el sidecar 6 y el coche 8. Las bandas van a juego: flojas, medias y duras."
   }
  }
 }
