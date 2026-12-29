@@ -255,7 +255,7 @@ function ruta() {
   actual = p || null;
   $('juego').hidden = !p; $('menu').hidden = !!p; document.body.classList.toggle('jugando', !!p);
   document.title = p ? p.nombre + ' | Huida a Villarraso' : 'Huida a Villarraso: menú de pruebas';
-  if (p) { Pausa.abrir($('marco'), '../' + p.ruta + '?t=' + Date.now(), apuntar); }
+  if (p) { Pausa.abrir($('marco'), '../' + p.ruta + (p.ruta.includes('?') ? '&' : '?') + 't=' + Date.now(), apuntar); }
   else { if (document.fullscreenElement) document.exitFullscreen(); Pausa.cerrar($('marco')); pintar(); scrollTo(0, 0); }
 }
 async function apuntar() {

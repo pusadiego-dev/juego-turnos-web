@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T15:10:07+00:00",
+ "actualizado": "2026-12-29T15:10:22+00:00",
  "partes": [
   {
    "id": "salida",
@@ -45,17 +45,21 @@
    "id": "paradas",
    "nombre": "Garaje, gasolinera, supermercado y autostop",
    "tema": "Las demás paradas",
-   "estado": "cambiando",
-   "hay": "Se están montando las cuatro pantallas.",
-   "falta": "Todo lo jugable."
+   "estado": "probar",
+   "hay": "Las cuatro pantallas con dinero, chatarra y maletero, y puedes deshacer hasta que pulsas Listo.",
+   "falta": "Conectarlas con la carretera y jugarlas online. Los precios son provisionales.",
+   "ruta": "paradas/",
+   "foto": "paradas.png"
   },
   {
    "id": "posada",
    "nombre": "Posada",
    "tema": "Posada",
-   "estado": "cambiando",
-   "hay": "Se está montando: tahúr, masaje, cama y equipar.",
-   "falta": "Todo lo jugable."
+   "estado": "probar",
+   "hay": "Tahúr, masaje o cama para cada personaje, equiparse, ver el camino y pasar 8 horas.",
+   "falta": "Que cartas, estadísticas y armas cuenten en la carretera, el asalto y el pueblo. Y jugarla online.",
+   "ruta": "paradas/?posada",
+   "foto": "posada.png"
   }
  ],
  "antiguas": [
