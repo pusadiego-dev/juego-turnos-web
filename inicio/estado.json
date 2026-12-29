@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T15:15:52+00:00",
+ "actualizado": "2026-12-29T15:37:37+00:00",
  "partes": [
   {
    "id": "salida",
@@ -133,6 +133,9 @@
   "df488cc2-04df-44d9-b0d3-5a4f5a22f41f": {
    "estado": "hecha",
    "nota": "Las cartas de quien no tiene el turno se ven apagadas. Las que encajan conservan su marca encendida."
+  },
+  "a0d393f1-3040-49f9-94d6-5f07a18b5076": {
+   "estado": "en marcha"
   }
  }
 }
