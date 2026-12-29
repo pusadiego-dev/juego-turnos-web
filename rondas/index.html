@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Huida a Villarraso</title>
+<meta name="claude:search" content="Juego cooperativo en español para una a cuatro personas: carretera en tiempo real, paradas por oleadas con cartas, taller y un jefe final. Se juega con ratón y teclado.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+html, body { margin: 0; height: 100%; background: #181a2b; color: #f4f1de; overflow: hidden; font: 18px/1.5 Georgia, serif; }
+canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; outline: none; }
+#carga { position: absolute; inset: 0; display: grid; place-content: center; gap: 14px; padding: 24px; background: #181a2b; }
+#carga h1 { margin: 0; font: 700 clamp(34px, 7vw, 60px)/1.05 "Arial Narrow", "Roboto Condensed", sans-serif; }
+#carga p { margin: 0; max-width: 34em; color: #c9cad8; }
+progress { width: 100%; height: 10px; appearance: none; border: 0; background: #3d405b; }
+progress::-webkit-progress-bar { background: #3d405b; }
+progress::-webkit-progress-value { background: #f2cc8f; }
+progress::-moz-progress-bar { background: #f2cc8f; }
+</style>
+
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="carga">
+  <h1>Huida a Villarraso</h1>
+  <p>Las tierras altas</p>
+  <progress id="barra" max="1" value="0"></progress>
+  <p id="estado">Cargando el juego…</p>
+</div>
+<script src="index.js"></script>
+<script>
+{
+const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":20572780,"index.wasm":37695054},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+// Bytes de cada archivo empaquetado; los rellena web/exportar.sh.
+// El coste depende de los puntos que se dibujan. En ventanas grandes se dibuja con
+// menos puntos y el navegador lo agranda; si aun así va lento, se bajan un poco más.
+let puntos = 2.2e6;
+const densidad = window.devicePixelRatio || 1;
+Object.defineProperty(window, 'devicePixelRatio', {
+  configurable: true,
+  get: () => Math.min(densidad, Math.sqrt(puntos / Math.max(1, innerWidth * innerHeight))),
+});
+function vigilarRitmo() {
+  let cuadros = 0, desde = performance.now(), lentas = 0;
+  const contar = (ahora) => {
+    cuadros++;
+    if (ahora - desde > 2000) {
+      const ritmo = cuadros * 1000 / (ahora - desde);
+      // Por debajo de 5 no es lentitud: la pestaña estaba oculta o cargando.
+      lentas = ritmo > 5 && ritmo < 34 ? lentas + 1 : 0;
+      if (lentas === 2 && puntos > 0.9e6) {
+        puntos = Math.max(0.9e6, puntos * 0.65);
+        lentas = 0;
+        dispatchEvent(new Event('resize'));
+      }
+      cuadros = 0;
+      desde = ahora;
+    }
+    requestAnimationFrame(contar);
+  };
+  requestAnimationFrame(contar);
+}
+const PESOS = {'index.wasm': 12529900, 'index.pck': 26728948};
+// Cambia con cada versión, para que el navegador no use archivos guardados de la anterior.
+const VERSION = 'a7f7314a';
+const estado = document.getElementById('estado');
+const barra = document.getElementById('barra');
+const total = Object.values(PESOS).reduce((a, b) => a + b, 0);
+let recibido = 0;
+
+function fallo(e) {
+  console.error(e);
+  document.getElementById('carga').hidden = false;
+  estado.textContent = 'No se ha podido abrir el juego: ' + (e && e.message ? e.message : e) + '. Prueba a recargar, o con Chrome o Edge actualizados.';
+}
+
+// El motor y los datos viajan comprimidos y en texto (JSON con base64): así los sirve
+// cualquier alojamiento, incluso los que no admiten archivos binarios.
+async function bajar(nombre, tipo) {
+  const r = await fetch(nombre + '.json?v=' + VERSION);
+  if (!r.ok) throw new Error('falta ' + nombre + ' (' + r.status + ')');
+  const contar = new TransformStream({ transform(trozo, salida) {
+    recibido += trozo.byteLength;
+    barra.value = recibido / total;
+    estado.textContent = 'Cargando el juego: ' + (recibido / 1e6).toFixed(1) + ' de ' + (total / 1e6).toFixed(1) + ' MB';
+    salida.enqueue(trozo);
+  } });
+  const texto = atob((await new Response(r.body.pipeThrough(contar)).json()).gzip);
+  const bytes = new Uint8Array(texto.length);
+  for (let i = 0; i < texto.length; i++) bytes[i] = texto.charCodeAt(i);
+  const datos = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(await new Response(datos).arrayBuffer(), { headers: { 'Content-Type': tipo } });
+}
+
+async function arrancar() {
+  const faltan = Engine.getMissingFeatures({ threads: false });
+  if (faltan.length) throw new Error('al navegador le falta ' + faltan.join(', '));
+  const [wasm, pck] = await Promise.all([bajar('index.wasm', 'application/wasm'), bajar('index.pck', 'application/octet-stream')]);
+  estado.textContent = 'Arrancando a Atos…';
+  const listos = { 'index.wasm': wasm, 'index.pck': pck };
+  const original = window.fetch;
+  window.fetch = (recurso, opciones) => {
+    const nombre = String(recurso.url || recurso).split('/').pop().split('?')[0];
+    return listos[nombre] ? Promise.resolve(listos[nombre]) : original.call(window, recurso, opciones);
+  };
+  await new Engine(config).startGame({});
+  window.fetch = original;
+  document.getElementById('carga').hidden = true;
+  document.getElementById('carga').style.display = 'none';
+  document.getElementById('canvas').focus();
+  vigilarRitmo();
+}
+document.addEventListener('contextmenu', e => e.preventDefault());
+arrancar().catch(fallo);
+}
+</script>
+</body>
+</html>
+
