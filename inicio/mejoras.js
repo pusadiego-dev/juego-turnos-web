@@ -7,7 +7,7 @@ const Mejoras = (() => {
   const leer = (k, x) => { try { return JSON.parse(localStorage.getItem(k)) ?? x; } catch { return x; } };
   let datos = leer('menu.mejoras', {}), sesion = leer('menu.sesion', null);
   let avisar = () => {}, quejarse = () => {}, enCurso = null;
-  const fotos = new Map();
+  const fotos = new Map(), DECISIONES = 'Decisiones';
 
   function guardar() {
     try { localStorage.setItem('menu.mejoras', JSON.stringify(datos)); return true; } catch { return false; }
@@ -74,7 +74,18 @@ const Mejoras = (() => {
   const uuid = () => crypto.randomUUID();
 
   return {
-    lista: () => Object.values(datos).filter(m => !m.borrada).sort((a, b) => new Date(a.creada) - new Date(b.creada)),
+    // Las respuestas de la sección de decisiones viajan por el mismo sitio, con su propio tema.
+    respuesta(id) { const m = datos[id]; if (!m || m.borrada) return {}; try { return JSON.parse(m.texto); } catch { return {}; } },
+    responder(id, donde, r) {
+      refrescar();
+      const antes = datos[id];
+      if (!r) { if (antes && !antes.borrada) this.borrar(id); return; }
+      const m = {creada: new Date().toISOString(), ...(antes || {}), id, tema: DECISIONES, texto: JSON.stringify(r), donde, marcada: true, foto: false};
+      delete m.borrada; tocar(m); datos[id] = m;
+      if (!guardar()) quejarse('No cabe nada más en este navegador. Entra con tu nombre para que se guarde.');
+      avisar(); sincronizar(false);
+    },
+    lista: () => Object.values(datos).filter(m => !m.borrada && m.tema !== DECISIONES).sort((a, b) => new Date(a.creada) - new Date(b.creada)),
     sesion: () => sesion,
     alCambiar(f) { avisar = f; }, alFallar(f) { quejarse = f; },
     sincronizar,

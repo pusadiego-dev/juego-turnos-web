@@ -74,6 +74,32 @@ label>span{display:block;font-size:15px;color:var(--l);margin-bottom:3px}
 .barra{position:sticky;bottom:0;background:var(--a);color:var(--n);padding-block:12px;font-weight:700}
 .barra .an{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
 .barra .an>span:last-child{display:flex;flex-wrap:wrap;gap:8px}.barra button{background:var(--n);color:var(--h)}
+/* Decisiones */
+#ld{margin-top:18px}
+#ld details{border-top:2px solid var(--t)}
+#ld summary{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;justify-content:space-between;padding:14px 0;color:var(--h);list-style:none}
+#ld summary::-webkit-details-marker{display:none}
+#ld summary h3{font-size:24px}#ld summary h3::before{content:"+ "}#ld details[open] summary h3::before{content:"- "}
+#ld summary .ok{color:var(--v);font-weight:700}
+.pun{background:var(--t);padding:18px 20px;margin-bottom:10px}
+.pun h4{font:700 20px/1.25 Barlow,sans-serif;margin:0 0 4px}
+.pun>p{max-width:75ch}
+.fd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;border-top:2px solid var(--i);margin-top:14px;padding-top:14px}
+.fd b{display:block}.fd .de-tuya{color:var(--a)}.fd .de-mia{color:var(--v)}
+.fd p{max-width:68ch}
+.sn{display:flex;gap:6px}
+.sn button,.ops button{background:none;box-shadow:inset 0 0 0 2px var(--i)}
+.sn button[aria-pressed=true]{background:var(--v);color:var(--n);box-shadow:none}
+.sn button.no[aria-pressed=true]{background:var(--c)}
+.opc{border-top:2px solid var(--i);margin-top:14px;padding-top:14px}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ops button{text-align:left;font-weight:500;flex:1 1 260px;padding:10px 16px}
+.ops button[aria-pressed=true]{background:var(--v);color:var(--n);box-shadow:none;font-weight:700}
+.pun label{display:block;margin-top:14px}
+.pun textarea{min-height:46px;height:46px;field-sizing:content;max-height:300px}
+.pun textarea:not(:placeholder-shown){height:auto}
+.dfi{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:2px solid var(--t);padding-top:18px}
+@media(max-width:700px){.fd{grid-template-columns:minmax(0,1fr)}.sn button{flex:1}}
 /* Partida */
 #juego{position:fixed;inset:0;background:var(--n);z-index:5}
 #juego iframe{width:100%;height:100%;border:0;display:block}
@@ -102,8 +128,12 @@ dialog form{display:grid;gap:14px}
 <body>
 <div id="menu">
 <header><div class="an"><div class="fi"><div><h1>Huida a Villarraso</h1><p class="gris">Menú de pruebas. <span id="act"></span></p></div>
-<nav><a href="#partes">Partes</a><a href="#mejoras">Mejoras <span id="cu"></span></a></nav></div></div></header>
+<nav><a href="#decisiones" id="nde" hidden>Decisiones <span id="cde"></span></a><a href="#partes">Partes</a><a href="#mejoras">Mejoras <span id="cu"></span></a></nav></div></div></header>
 <main>
+<section id="decisiones" hidden><div class="an"><h2 id="dti"></h2><p class="gris">Todo lo que me has contado y lo que te propongo, por momento del juego. Contesta lo que quieras y en el orden que quieras: se guarda solo. No cambio nada del juego hasta que me lo digas.</p>
+<p class="aviso" id="dsi" hidden>De momento se guarda solo en este navegador. <button class="sin" id="den">Entra con tu nombre</button> para que Claude vea tus respuestas.</p>
+<div id="ld"></div>
+<div class="dfi"><p id="dre"></p><button class="pri" id="dco">Copiar aviso para el chat</button></div></div></section>
 <section id="partes"><div class="an"><h2>Qué se puede probar</h2><p class="gris">Dentro de cada prueba, el botón amarillo de la derecha (o la tecla F2) para la partida y apunta una mejora.</p>
 <div id="lp" style="margin-top:18px"></div>
 <details><summary>Versiones antiguas, por si quieres comparar</summary><ul class="vie" id="lv"></ul></details></div></section>
@@ -134,7 +164,7 @@ dialog form{display:grid;gap:14px}
 <div id="nota" role="status" hidden></div>
 
 <script src="pausa.js?v=3"></script>
-<script src="mejoras.js?v=2"></script>
+<script src="mejoras.js?v=3"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -219,7 +249,75 @@ function pintarMejoras() {
   $('pie').replaceChildren(s ? 'La lista se guarda a nombre de ' + s.nombre + '. Las que marcas, con su imagen, se pueden leer sin clave para que Claude las vea: no pongas datos personales. ' : '');
   if (s) $('pie').append(el('button', {className: 'sin', textContent: 'Salir', onclick: () => Mejoras.salir()}));
 }
-const pintar = () => { pintarPartes(); pintarMejoras(); };
+// Decisiones: se pintan una vez y después solo se actualizan, para no perder lo que se está escribiendo.
+let dec = null;
+const partesDe = p => ['tuya', 'mia', 'opciones'].filter(k => p[k]);
+const puntos = () => dec ? dec.grupos.flatMap(g => g.puntos) : [];
+const aDecidir = l => l.filter(p => partesDe(p).length);
+const contestado = p => { const r = Mejoras.respuesta(p.uid); return partesDe(p).every(k => r[k === 'opciones' ? 'op' : k]); };
+const esperas = new Map();
+function responder(p, c) {
+  const r = {...Mejoras.respuesta(p.uid), ...c};
+  for (const k in r) if (!r[k]) delete r[k];
+  Mejoras.responder(p.uid, 'decision:' + p.id, Object.keys(r).length ? r : null);
+}
+function guardarNota(p) { const t = $('dn-' + p.id); clearTimeout(esperas.get(p.id)); if (esperas.delete(p.id)) responder(p, {nota: t.value.trim()}); }
+function montarDecisiones() {
+  $('dti').textContent = dec.titulo;
+  $('ld').replaceChildren(...dec.grupos.map((g, i) => el('details', {open: !i}, el('summary', {}, el('h3', {textContent: g.titulo}), el('span', {className: 'gris'})),
+    ...g.puntos.map(p => {
+      const c = el('div', {className: 'pun', id: 'd-' + p.id}, el('h4', {textContent: p.titulo}), el('p', {className: 'gris', textContent: p.hoy}));
+      const boton = (campo, valor, texto, clase) => { const b = el('button', {type: 'button', className: clase || '', textContent: texto, onclick: () => responder(p, {[campo]: Mejoras.respuesta(p.uid)[campo] === valor ? '' : valor})}); b.dataset.campo = campo; b.dataset.valor = valor; return b; };
+      for (const [k, t] of [['tuya', 'Tu idea'], ['mia', p.tuya ? 'Lo que añade Claude' : 'Propuesta de Claude']]) if (p[k]) {
+        const s = el('div', {className: 'sn', role: 'group', ariaLabel: t + ': ' + p.titulo}, boton(k, 'si', 'Aceptar'), boton(k, 'no', 'Rechazar', 'no'));
+        c.append(el('div', {className: 'fd'}, el('div', {}, el('b', {className: 'de-' + k, textContent: t}), el('p', {textContent: p[k]})), s));
+      }
+      if (p.opciones) c.append(el('div', {className: 'opc'}, el('b', {textContent: p.pregunta}), el('div', {className: 'ops'}, ...p.opciones.map(([v, t]) => boton('op', v, t)))));
+      const n = el('textarea', {id: 'dn-' + p.id, maxLength: 2500, placeholder: ' '});
+      n.oninput = () => { clearTimeout(esperas.get(p.id)); esperas.set(p.id, setTimeout(() => guardarNota(p), 900)); };
+      n.onblur = () => guardarNota(p);
+      const l = el('label', {}, el('span', {textContent: 'Comentario'}), n); l.htmlFor = n.id; c.append(l);
+      return c;
+    }))));
+}
+addEventListener('pagehide', () => puntos().forEach(guardarNota));
+function pintarDecisiones() {
+  $('decisiones').hidden = $('nde').hidden = !dec;
+  if (!dec) return;
+  const todos = aDecidir(puntos()), faltan = todos.filter(p => !contestado(p)).length;
+  for (const p of puntos()) {
+    const r = Mejoras.respuesta(p.uid), n = $('dn-' + p.id);
+    for (const b of $('d-' + p.id).querySelectorAll('button[data-campo]')) b.setAttribute('aria-pressed', r[b.dataset.campo] === b.dataset.valor);
+    if (document.activeElement !== n && !esperas.has(p.id)) n.value = r.nota || '';
+  }
+  dec.grupos.forEach((g, i) => {
+    const l = aDecidir(g.puntos), h = l.filter(contestado).length, s = $('ld').children[i].querySelector('summary span');
+    s.textContent = !l.length ? 'Nada que decidir' : h === l.length ? 'Todo contestado' : `${h} de ${l.length} contestados`;
+    s.className = l.length && h === l.length ? 'ok' : 'gris';
+  });
+  $('cde').textContent = faltan || '';
+  $('dre').textContent = faltan ? `Llevas ${todos.length - faltan} de ${todos.length} puntos contestados.` : 'Lo has contestado todo.';
+  $('dsi').hidden = !!Mejoras.sesion();
+}
+$('den').onclick = () => $('ent').onclick();
+$('dco').onclick = async () => {
+  puntos().forEach(guardarNota);
+  const t = todosLosTextos(), texto = 'Ya he decidido en el menú.' + (Mejoras.sesion() ? '' : '\n\n' + t);
+  try { await navigator.clipboard.writeText(texto); nota('Copiado. Pégalo en el chat del proyecto.'); } catch { nota('No se ha podido copiar. Escribe en el chat: «ya he decidido».', true); }
+};
+// Sin entrar, Claude no puede leer las respuestas: van enteras en el mensaje.
+function todosLosTextos() {
+  const V = {si: 'aceptada', no: 'rechazada'};
+  return puntos().map(p => {
+    const r = Mejoras.respuesta(p.uid), l = [];
+    if (r.tuya) l.push('mi idea ' + V[r.tuya]);
+    if (r.mia) l.push('la de Claude ' + V[r.mia]);
+    if (r.op) l.push((p.opciones.find(o => o[0] === r.op) || [])[1]);
+    if (r.nota) l.push('comentario: ' + r.nota);
+    return l.length ? '- ' + p.titulo + ': ' + l.join('; ') : '';
+  }).filter(Boolean).join('\n');
+}
+const pintar = () => { pintarPartes(); pintarMejoras(); pintarDecisiones(); };
 Mejoras.alCambiar(pintar);
 Mejoras.alFallar(t => nota(t, true));
 
@@ -280,7 +378,7 @@ addEventListener('keydown', e => { if (e.key === 'F2') { e.preventDefault(); apu
 addEventListener('hashchange', ruta);
 
 async function leerEstado() {
-  try { const r = await fetch('estado.json?t=' + Date.now()); if (!r.ok) throw 0; est = await r.json(); pintar(); }
+  try { const r = await fetch('estado.json?t=' + Date.now()); if (!r.ok) throw 0; est = await r.json(); if (!dec) { const d = await fetch('decisiones.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null); if (d && d.grupos.length) { dec = d; montarDecisiones(); } } pintar(); }
   catch { if (!est.partes.length) nota('No se ha podido leer el estado. Recarga la página.', true); }
 }
 addEventListener('focus', () => { if (!actual) { leerEstado(); Mejoras.sincronizar(); } });
