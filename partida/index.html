@@ -59,9 +59,9 @@ function vigilarRitmo() {
   };
   requestAnimationFrame(contar);
 }
-const PESOS = {'index.wasm': 12529900, 'index.pck': 44496192};
+const PESOS = {'index.wasm': 12529900, 'index.pck': 44496180};
 // Cambia con cada versión, para que el navegador no use archivos guardados de la anterior.
-const VERSION = 'ff5d9360';
+const VERSION = '0e07e0dc';
 const estado = document.getElementById('estado');
 const barra = document.getElementById('barra');
 const total = Object.values(PESOS).reduce((a, b) => a + b, 0);
