@@ -28,21 +28,24 @@
        "hordas",
        "Hordas como ahora, pero más difíciles"
       ]
-     ]
+     ],
+     "estado": "en marcha"
     },
     {
      "id": "pueblo-stats",
      "uid": "10ac5477-dadb-58f4-bb66-0c0a0e4b6f65",
      "titulo": "Estadísticas contra el reloj",
      "dijo": "Te da igual ser más rápido o abrir antes una caja fuerte.",
-     "mia": "Con cuenta atrás, cada estadística te da más botín: correr más, abrir antes las cajas fuertes y cargar más peso."
+     "mia": "Con cuenta atrás, cada estadística te da más botín: correr más, abrir antes las cajas fuertes y cargar más peso.",
+     "estado": "en marcha"
     },
     {
      "id": "pueblo-madera",
      "uid": "bdd1e5f8-d4ed-5474-8d42-732252059f6e",
      "titulo": "Casas tapiadas",
      "dijo": "Arrancar la madera de las casas tapiadas, tardando y haciendo ruido. La tenías guardada.",
-     "mia": "Hacerlo a la vez que el cambio de los pueblos."
+     "mia": "Hacerlo a la vez que el cambio de los pueblos.",
+     "estado": "en marcha"
     }
    ]
   },
@@ -54,14 +57,16 @@
      "uid": "37154a37-6065-5006-90d4-84792bd07470",
      "titulo": "Que importe la vida",
      "dijo": "La vida de los personajes tiene que tener peso en la partida.",
-     "mia": "En el asalto, quien esté por debajo de la mitad de su vida roba una carta menos por ronda. Así curarse y dormir sirven de algo. El daño del asalto lo sigue recibiendo solo el vehículo."
+     "mia": "En el asalto, quien esté por debajo de la mitad de su vida roba una carta menos por ronda. Así curarse y dormir sirven de algo. El daño del asalto lo sigue recibiendo solo el vehículo.",
+     "estado": "hecha"
     },
     {
      "id": "personajes-stats",
      "uid": "f5c46e0b-ecef-5545-9a28-10e165814d17",
      "titulo": "Que importen las estadísticas",
      "dijo": "Las estadísticas también dan un poco igual.",
-     "mia": "La estadística principal de cada oficio mejora un poco sus cartas en el asalto."
+     "mia": "La estadística principal de cada oficio mejora un poco sus cartas en el asalto.",
+     "estado": "hecha"
     }
    ]
   },
@@ -88,13 +93,15 @@
        "igual",
        "Como ahora"
       ]
-     ]
+     ],
+     "estado": "en marcha"
     },
     {
      "id": "gasolina-bidones",
      "uid": "44270219-8709-5057-b383-2c8de3e2fc9c",
      "titulo": "Bidones y quedarse seco",
-     "mia": "Bidones de reserva que ocupan sitio en el maletero. Quedarse sin gasolina no te mata: lleva a la Última defensa."
+     "mia": "Bidones de reserva que ocupan sitio en el maletero. Quedarse sin gasolina no te mata: lleva a la Última defensa.",
+     "estado": "en marcha"
     }
    ]
   },
@@ -106,14 +113,16 @@
      "uid": "c0c24d91-9452-5595-b5de-a4ee8d9cc524",
      "titulo": "Que merezca la pena parar",
      "dijo": "El dinero, las tiendas y los mercaderes dan igual. Prefieres no parar.",
-     "mia": "Pocas cosas, caras y que cambien la partida. Supermercado: cartas de un solo uso y curas. Garaje: reparar y mejoras que se notan en el asalto, como blindaje o maná. Gasolinera: gasolina, bidones y algún colgante."
+     "mia": "Pocas cosas, caras y que cambien la partida. Supermercado: cartas de un solo uso y curas. Garaje: reparar y mejoras que se notan en el asalto, como blindaje o maná. Gasolinera: gasolina, bidones y algún colgante.",
+     "estado": "en marcha"
     },
     {
      "id": "tiendas-precios",
      "uid": "781c6333-a820-5b10-b40b-7f81c4fd8df2",
      "titulo": "Precios",
      "hoy": "A los jugadores automáticos les sobraban unos 1.900 de dinero al final.",
-     "mia": "Ajustar precios y ganancias para que haya que elegir qué comprar."
+     "mia": "Ajustar precios y ganancias para que haya que elegir qué comprar.",
+     "estado": "en marcha"
     }
    ]
   },
@@ -125,7 +134,8 @@
      "uid": "68a4a0b1-affa-5ecf-ac2e-938081927e49",
      "titulo": "El gancho",
      "dijo": "Tiene pocas sinergias y muchas veces solo quieres pasar el turno.",
-     "mia": "Que una a los demás: cartas que encajan con cualquier señal o cambian la que dejó otro. Y que todas hagan algo por sí solas."
+     "mia": "Que una a los demás: cartas que encajan con cualquier señal o cambian la que dejó otro. Y que todas hagan algo por sí solas.",
+     "estado": "hecha"
     },
     {
      "id": "cartas-pasar",
@@ -146,19 +156,22 @@
        "nada",
        "Nada, como ahora"
       ]
-     ]
+     ],
+     "estado": "hecha"
     },
     {
      "id": "cartas-mazos",
      "uid": "3a18dfae-280e-5239-9e28-e22040a1bc96",
      "titulo": "Mazos del principio",
-     "mia": "Más sinergias desde el principio para los cuatro oficios."
+     "mia": "Más sinergias desde el principio para los cuatro oficios.",
+     "estado": "hecha"
     },
     {
      "id": "cartas-dificultad",
      "uid": "c8b720d8-9e5f-5f74-9be7-b4a051f89d09",
      "titulo": "Enemigos que obliguen a pensar",
-     "mia": "Que bloqueen un hueco, roben maná o castiguen repetir carta, en vez de tener solo más vida."
+     "mia": "Que bloqueen un hueco, roben maná o castiguen repetir carta, en vez de tener solo más vida.",
+     "estado": "hecha"
     }
    ]
   },
@@ -179,7 +192,8 @@
        "elegir",
        "Lo elegís vosotros"
       ]
-     ]
+     ],
+     "estado": "en marcha"
     },
     {
      "id": "persecucion",
@@ -200,7 +214,8 @@
        "dificil",
        "Demasiado difícil"
       ]
-     ]
+     ],
+     "estado": "hecha"
     },
     {
      "id": "banda-desierto",
@@ -216,7 +231,8 @@
        "amarillo",
        "Amarillo"
       ]
-     ]
+     ],
+     "estado": "hecha"
     }
    ]
   },
