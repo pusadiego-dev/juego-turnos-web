@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T10:43:02+00:00",
+ "actualizado": "2026-12-30T11:14:40+00:00",
  "partes": [
   {
    "id": "partida",
@@ -8,8 +8,8 @@
    "estado": "probar",
    "ruta": "partida/",
    "foto": "partida.png",
-   "hay": "Todo unido, de La Salida a Villarraso: carretera con paradas en los cruces, asalto por turnos, tiendas, pueblos, posada, tres jefes y 18 colgantes. Se guarda sola. Hay una huida corta para probarla entera.",
-   "falta": "Lo que decidiste el 30 de diciembre: se está haciendo. Y jugar online."
+   "hay": "Todo unido, de La Salida a Villarraso, con lo que decidiste el 30 de diciembre: cruces con clic e «Ir», mapa de la etapa, carteles con 3, 2, 1, llegar conduciendo, Última defensa, final con resumen, menos maná y posada con puntos que se guardan. Hay una huida corta.",
+   "falta": "Tus diseños de las pantallas de tiendas. Y jugar online."
   },
   {
    "id": "salida",

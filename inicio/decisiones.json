@@ -11,7 +11,7 @@
      "hoy": "Ibas acelerando y disparando, y entraste en la gasolinera sin elegirla. Lo más probable es que el clic de disparar también elija camino. No está comprobado.",
      "tuya": "Que solo se elija con clic, y que haya unos segundos de pausa para no darle sin querer.",
      "mia": "Un segundo en el que no se puede pulsar nada. Después, un clic marca el camino y el botón «Ir» lo confirma.",
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "camino-vacio",
@@ -20,7 +20,7 @@
      "hoy": "Te salió «Sin parar, recto, no hay nada en este camino», que no es ni mejor ni peor que parar.",
      "tuya": "Que todos los caminos tengan algo, o que alguno tenga una penalización.",
      "mia": "Dos o tres caminos por cruce, y cada uno dice qué da y qué cuesta: gasolinera tranquila; banda dura, con carta rara o colgante de premio; sorpresa «?»; o un atajo sin tiendas y con mal suelo, que ahorra horas.",
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "mapa",
@@ -29,7 +29,7 @@
      "hoy": "Pusiste de ejemplo los mapas de Slay the Spire 2, con las tiendas y el descanso bien repartidos.",
      "tuya": "Repartir bien tiendas y descansos por el recorrido.",
      "mia": "Ver el mapa de toda la etapa desde el principio, no repetir la misma parada dos veces seguidas y tener siempre un taller antes del jefe.",
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "cruce-orden",
@@ -47,7 +47,7 @@
        "Todos los tipos de camino de una vez"
       ]
      ],
-     "estado": "en marcha"
+     "estado": "hecha"
     }
    ]
   },
@@ -72,7 +72,7 @@
        "Solo antes de la acción (carretera, hordas y asalto). En lo demás, un cartel de un segundo"
       ]
      ],
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "llegada",
@@ -81,7 +81,7 @@
      "hoy": "Ahora eliges camino y apareces directamente dentro.",
      "tuya": "Después de elegir, seguir conduciendo un poco, ver un cartel de que llegas al supermercado, 3, 2, 1, y entrar.",
      "mia": "Entre 5 y 8 segundos sin enemigos, con una señal de carretera de verdad y el edificio al fondo. El coche frena solo. Al salir, lo mismo al revés.",
-     "estado": "en marcha"
+     "estado": "hecha"
     }
    ]
   },
@@ -95,7 +95,7 @@
      "hoy": "Ahora apareces pasado el hueco y pierdes un 17 % de la vida máxima.",
      "tuya": "Volver un poco antes de la rampa y repetir el salto.",
      "mia": "Dejarte sitio para coger velocidad. Si fallas dos veces, apareces al otro lado para no quedarte atascado.",
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "reparar",
@@ -104,7 +104,7 @@
      "hoy": "Se repara manteniendo Espacio, también en marcha. Primero van las ruedas y el motor, gratis. Después la carrocería: cada chatarra devuelve unos 4 de vida. El juego no avisa de nada de esto.",
      "tuya": "Que se entienda para qué sirve la chatarra y si está arreglando el coche.",
      "mia": "La pieza dañada parpadea con «Mantén ESPACIO para reparar». Mientras reparas, ves bajar la chatarra y llenarse la pieza, con sonido y chispas.",
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "lento",
@@ -112,7 +112,7 @@
      "titulo": "Un coche reventado, más fácil de alcanzar",
      "hoy": "Con el coche destrozado y en lo más difícil no te pillaban: solo tuviste un asalto en 40 km.",
      "mia": "Que un coche muy dañado corra menos y sea más fácil que os asalten.",
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "parado",
@@ -121,7 +121,7 @@
      "hoy": "Con la moto te paraste y los enemigos no fueron a atraparte.",
      "tuya": "Que vengan a pillarte cuando la moto se para, por lo que sea.",
      "mia": "Si te quedas quieto más de un par de segundos con una banda cerca, te rodean y empieza el asalto.",
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "moto-loca",
@@ -130,7 +130,7 @@
      "hoy": "Se puso a dar volteretas sin parar y se salió de la pantalla. El caos te gusta, pero con un límite.",
      "tuya": "Cuando haga demasiadas locuras, que vuelva a la carretera parada y parpadeando, ponga «Arrancando 3, 2, 1» y siga.",
      "mia": "Vuelve si se sale de la pantalla o lleva unos 2 segundos dando volteretas. Mientras parpadea nadie puede tocarla. Pierde un poco de vida, menos que al caerte en una rampa.",
-     "estado": "en marcha"
+     "estado": "hecha"
     }
    ]
   },
@@ -144,7 +144,7 @@
      "hoy": "El final llegó de repente y no supiste si era por la gasolina o por el coche. Fue el coche: se quedó a 0 de vida y no tenías las 10 de chatarra para volver a arrancarlo.",
      "tuya": "Que quede claro que la partida se acaba si no arreglas el coche o no echas gasolina.",
      "mia": "Avisos cuando quede poca vida, antes de que sea tarde.",
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "defensa",
@@ -164,7 +164,7 @@
        "Solo una por partida"
       ]
      ],
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "resumen",
@@ -173,7 +173,7 @@
      "hoy": "Te gusta morir, volver a empezar y tener mejoras, pero el final fue muy brusco.",
      "tuya": "Un final que se entienda y no corte de golpe.",
      "mia": "Una escena corta y un resumen: por qué has perdido, kilómetros, lo que has desbloqueado y un botón «Otra vez».",
-     "estado": "en marcha"
+     "estado": "hecha"
     }
    ]
   },
@@ -200,7 +200,7 @@
        "Ninguna de las dos"
       ]
      ],
-     "estado": "en marcha"
+     "estado": "hecha"
     }
    ]
   },
@@ -213,7 +213,7 @@
      "titulo": "Fallo: los puntos no se descuentan",
      "hoy": "Compras una carta al tahúr, cambias de personaje, vuelves al primero y tiene los puntos otra vez.",
      "tuya": "Arreglarlo.",
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "puntos-unicos",
@@ -222,7 +222,7 @@
      "hoy": "Ahora el tahúr y el masaje van con puntos distintos.",
      "tuya": "Unos puntos por personaje que valgan para todo, y verlos debajo de su nombre en la sala de la posada.",
      "mia": "Que sean 5 puntos por personaje en cada posada.",
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "puntos-guardar",
@@ -231,7 +231,7 @@
      "hoy": "Ahora los puntos que no gastas se pierden.",
      "tuya": "Guardarlos para la siguiente posada.",
      "mia": "Guardar 2 como mucho por personaje, y verlo antes de salir.",
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "cama",
@@ -240,7 +240,7 @@
      "hoy": "La pulsaste para ver qué era, se aplicó al momento y perdiste las demás opciones.",
      "tuya": "Que la cama siga siendo una elección: o mejoras, o recuperas vida.",
      "mia": "Cada punto recupera un cuarto de la vida. Ves lo que hace antes de confirmar, y puedes deshacerlo hasta que salgas de la posada.",
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "cama-mana",
