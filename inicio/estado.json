@@ -29,7 +29,7 @@
    "ruta": "carretera/",
    "foto": "carretera.png",
    "hay": "Tres etapas con su bioma: campos, desierto (arena y tormentas) y montaña (hielo y niebla), cada una con su banda. Al llegar al final entras en el pueblo de esa etapa y sigues a la siguiente.",
-   "falta": "El asalto nuevo y los jefes de carretera: todavía sale el asalto antiguo. Las paradas solo se ven en el mapa."
+   "falta": "Es la carretera suelta. Con asaltos, jefes y paradas se juega en la Partida seguida."
   },
   {
    "id": "rondas",
@@ -39,7 +39,7 @@
    "ruta": "rondas/",
    "foto": "asalto.png",
    "hay": "Reglas, nombres y cartas nuevas, combos como un puzle, enemigos con habilidades, tres jefes y un viaje de seis asaltos con premios, mejoras y álbum",
-   "falta": "Que juegues con los tres vehículos y digas qué cambiar. Todavía no sale en la carretera ni online"
+   "falta": "Es la versión anterior del asalto. En la Partida seguida se juega por turnos."
   },
   {
    "id": "turnos",
@@ -67,7 +67,7 @@
    "tema": "Las demás paradas",
    "estado": "probar",
    "hay": "Las cuatro pantallas, con precios y mejoras distintos en llanura, desierto y montaña. Arriba cambias de bioma.",
-   "falta": "Conectarlas con la carretera y jugarlas online. Los precios son provisionales.",
+   "falta": "Ya están en la Partida seguida. Esperan tus diseños de las pantallas.",
    "ruta": "paradas/",
    "foto": "paradas.png"
   },

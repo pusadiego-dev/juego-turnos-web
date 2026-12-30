@@ -98,8 +98,12 @@ label>span{display:block;font-size:15px;color:var(--l);margin-bottom:3px}
 .pun label{display:block;margin-top:14px}
 .pun textarea{min-height:46px;height:46px;field-sizing:content;max-height:300px}
 .pun textarea:not(:placeholder-shown){height:auto}
-.dfi{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:2px solid var(--t);padding-top:18px}
-@media(max-width:700px){.fd{grid-template-columns:minmax(0,1fr)}.sn button{flex:1}}
+.dfi{position:sticky;bottom:0;z-index:2;display:flex;gap:8px 16px;align-items:center;justify-content:space-between;border-top:2px solid var(--i);padding-block:10px;background:var(--n)}
+.dfi b,.dfi p span{display:block}.dfi p span{font-size:15px;color:var(--l)}.dfi .mal{color:var(--a)}.dfi>span{flex:none}
+.dic{border-left:0;margin-top:10px}.dic b{display:block}.dic .de-dijo{color:var(--a)}.dic .de-propone{color:var(--v)}
+.eti{font-size:15px;font-weight:700;color:var(--a)}.eti.ok{color:var(--v)}
+#ld summary{scroll-margin-top:8px}.pun{scroll-margin-top:12px}
+@media(max-width:700px){.fd{grid-template-columns:minmax(0,1fr)}.sn button{flex:1}.pun{padding:16px 14px}.ops button{flex-basis:100%}.dfi{flex-wrap:nowrap}.dfi button{padding-inline:12px}}
 /* Partida */
 #juego{position:fixed;inset:0;background:var(--n);z-index:5}
 #juego iframe{width:100%;height:100%;border:0;display:block}
@@ -130,22 +134,22 @@ dialog form{display:grid;gap:14px}
 <header><div class="an"><div class="fi"><div><h1>Huida a Villarraso</h1><p class="gris">Menú de pruebas. <span id="act"></span></p></div>
 <nav><a href="#decisiones" id="nde" hidden>Decisiones <span id="cde"></span></a><a href="#partes">Partes</a><a href="#mejoras">Mejoras <span id="cu"></span></a></nav></div></div></header>
 <main>
-<section id="decisiones" hidden><div class="an"><h2 id="dti"></h2><p class="gris">Todo lo que me has contado y lo que te propongo, por momento del juego. Contesta lo que quieras y en el orden que quieras: se guarda solo.</p>
-<p class="aviso" id="dsi" hidden>De momento se guarda solo en este navegador. <button class="sin" id="den">Entra con tu nombre</button> para que Claude vea tus respuestas.</p>
+<section id="decisiones" hidden><div class="an"><h2 id="dti"></h2><p class="gris">Lo que queda por hacer y lo que me has contado hoy. Cada punto se contesta con un toque y se guarda solo. Un comentario también cuenta como respuesta. En el juego no cambia nada hasta que me lo pidas en el chat.</p>
+<div id="dsi"></div>
 <div id="ld"></div>
 <details id="dcu" hidden><summary id="dcs"></summary><ul id="dcl"></ul></details>
-<div class="dfi"><p id="dre"></p><button class="pri" id="dco">Copiar aviso para el chat</button></div></div></section>
+<div class="dfi"><p><b id="dre"></b><span id="dgu"></span></p><span><button class="pri" id="dsg">Ir al siguiente</button> <button class="pri" id="dco">Copiar aviso para el chat</button></span></div></div></section>
 <section id="partes"><div class="an"><h2>Qué se puede probar</h2><p class="gris">Dentro de cada prueba, el botón amarillo de la derecha (o la tecla F2) para la partida y apunta una mejora.</p>
 <div id="lp" style="margin-top:18px"></div>
 <details><summary>Versiones antiguas, por si quieres comparar</summary><ul class="vie" id="lv"></ul></details></div></section>
 <section id="mejoras"><div class="an"><h2>Mejoras</h2><p class="gris">Marca las que quieres que haga Claude y pídeselo en el chat.</p>
-<div class="aviso" id="acceso" hidden><p id="tacc">Entra con tu nombre y tu PIN del juego para que la lista se guarde en internet. Mientras tanto se queda en este navegador.</p>
-<form id="fent"><label for="nom"><span>Nombre</span><input id="nom" type="text" maxlength="14" autocomplete="username" required></label><label for="pin"><span>PIN</span><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" autocomplete="current-password" required></label><button class="pri">Entrar</button></form></div>
+<div id="asi"><div class="aviso" id="acceso" hidden><p id="tacc">Entra con tu nombre y tu PIN del juego para que la lista se guarde en internet. Mientras tanto se queda en este navegador.</p>
+<form id="fent"><label for="nom"><span>Nombre</span><input id="nom" type="text" maxlength="14" autocomplete="username" required></label><label for="pin"><span>PIN</span><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" autocomplete="current-password" required></label><button class="pri">Entrar</button></form></div></div>
 <form class="nueva" id="fnue"><label for="ntx"><span>Apuntar una mejora sin entrar a jugar</span><textarea id="ntx" maxlength="4000" required></textarea></label><label for="nte"><span>Tema</span><select id="nte"></select></label><button class="pri">Añadir</button></form>
 <div id="lm"></div>
 <details id="dhe" hidden><summary id="she"></summary><div id="lh"></div></details>
-<p class="gris" id="pie" style="margin-top:26px;font-size:15px"></p></div></section>
-<div class="barra" id="barra" hidden><div class="an"><span id="tbar"></span><span><button id="ent">Entrar para que las vea Claude</button> <button id="cop">Copiar el encargo para el chat</button></span></div></div>
+<p class="gris" id="pie" style="margin-top:26px;font-size:15px"></p></div>
+<div class="barra" id="barra" hidden><div class="an"><span id="tbar"></span><span><button id="ent">Entrar para que las vea Claude</button> <button id="cop">Copiar el encargo para el chat</button></span></div></div></section>
 </main></div>
 
 <div id="juego" hidden><iframe id="marco" title="Prueba del juego"></iframe>
@@ -165,7 +169,7 @@ dialog form{display:grid;gap:14px}
 <div id="nota" role="status" hidden></div>
 
 <script src="pausa.js?v=3"></script>
-<script src="mejoras.js?v=3"></script>
+<script src="mejoras.js?v=4"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -255,8 +259,8 @@ let dec = null;
 const partesDe = p => ['tuya', 'mia', 'opciones'].filter(k => p[k]);
 const puntos = () => dec ? dec.grupos.flatMap(vivos) : [];
 const aDecidir = l => l.filter(p => partesDe(p).length);
-// Aceptar o rechazar una de las dos ideas ya cuenta: la de Claude suele completar la de Diego.
-const contestado = p => { const r = Mejoras.respuesta(p.uid); return (!(p.tuya || p.mia) || !!(r.tuya || r.mia)) && (!p.opciones || !!r.op); };
+// Aceptar o rechazar una de las dos ideas ya cuenta, y un comentario solo también es una respuesta.
+const contestado = p => { const r = Mejoras.respuesta(p.uid); return !!r.nota || ((!(p.tuya || p.mia) || !!(r.tuya || r.mia)) && (!p.opciones || !!r.op)); };
 // Cada punto puede llevar estado: "en marcha" sale en la línea plegada y "hecha" ya no sale.
 const vivos = g => g.puntos.filter(p => !p.estado);
 const esperas = new Map();
@@ -273,7 +277,8 @@ function montarDecisiones() {
   $('dcl').replaceChildren(...haciendo.map(p => el('li', {textContent: p.titulo})));
   $('ld').replaceChildren(...grupos.map((g, i) => el('details', {open: !i && aDecidir(vivos(g)).length > 0}, el('summary', {}, el('h3', {textContent: g.titulo}), el('span', {className: 'gris'})),
     ...vivos(g).map(p => {
-      const c = el('div', {className: 'pun', id: 'd-' + p.id}, el('h4', {textContent: p.titulo}), el('p', {className: 'gris', textContent: p.hoy}));
+      const c = el('div', {className: 'pun', id: 'd-' + p.id}, partesDe(p).length ? el('span', {className: 'eti'}) : null, el('h4', {textContent: p.titulo}), p.hoy ? el('p', {className: 'gris', textContent: p.hoy}) : null);
+      for (const [k, t] of [['dijo', 'Lo que has dicho'], ['propone', 'Lo que propone Claude']]) if (p[k]) c.append(el('div', {className: 'dic'}, el('b', {className: 'de-' + k, textContent: t}), el('p', {textContent: p[k]})));
       const boton = (campo, valor, texto, clase) => { const b = el('button', {type: 'button', className: clase || '', textContent: texto, onclick: () => responder(p, {[campo]: Mejoras.respuesta(p.uid)[campo] === valor ? '' : valor})}); b.dataset.campo = campo; b.dataset.valor = valor; return b; };
       for (const [k, t] of [['tuya', 'Tu idea'], ['mia', p.tuya ? 'Lo que añade Claude' : 'Propuesta de Claude']]) if (p[k]) {
         const s = el('div', {className: 'sn', role: 'group', ariaLabel: t + ': ' + p.titulo}, boton(k, 'si', 'Aceptar'), boton(k, 'no', 'Rechazar', 'no'));
@@ -288,6 +293,10 @@ function montarDecisiones() {
     }))));
 }
 addEventListener('pagehide', () => puntos().forEach(guardarNota));
+// En el móvil se cambia de aplicación sin cerrar la página.
+document.addEventListener('visibilitychange', () => { if (document.hidden) puntos().forEach(guardarNota); else Mejoras.sincronizar(); });
+addEventListener('online', () => Mejoras.sincronizar());
+setInterval(() => { if (!document.hidden && Mejoras.sesion() && Mejoras.sinSubir()) Mejoras.sincronizar(); }, 20000);
 function pintarDecisiones() {
   $('decisiones').hidden = $('nde').hidden = !dec;
   if (!dec) return;
@@ -296,6 +305,8 @@ function pintarDecisiones() {
     const r = Mejoras.respuesta(p.uid), n = $('dn-' + p.id);
     for (const b of $('d-' + p.id).querySelectorAll('button[data-campo]')) b.setAttribute('aria-pressed', r[b.dataset.campo] === b.dataset.valor);
     if (document.activeElement !== n && !esperas.has(p.id)) n.value = r.nota || '';
+    const e = $('d-' + p.id).querySelector('.eti'), ok = contestado(p);
+    if (e) { e.textContent = ok ? 'Contestado' : 'Sin contestar'; e.className = ok ? 'eti ok' : 'eti'; }
   }
   dec.grupos.filter(g => vivos(g).length).forEach((g, i) => {
     const l = aDecidir(vivos(g)), h = l.filter(contestado).length, s = $('ld').children[i].querySelector('summary span');
@@ -303,11 +314,20 @@ function pintarDecisiones() {
     s.className = l.length && h === l.length ? 'ok' : 'gris';
   });
   $('cde').textContent = faltan || '';
-  $('dre').textContent = faltan ? `Llevas ${todos.length - faltan} de ${todos.length} puntos contestados.` : todos.length ? 'Lo has contestado todo.' : 'No tienes nada pendiente de decidir.';
-  $('dco').hidden = !todos.length;
-  $('dsi').hidden = !!Mejoras.sesion();
+  const s = Mejoras.sesion(), sin = Mejoras.sinSubir();
+  $('dre').textContent = faltan ? `${todos.length - faltan} de ${todos.length} contestados` : todos.length ? 'Lo has contestado todo' : 'Nada pendiente de decidir';
+  $('dgu').textContent = !s ? 'Claude aún no lo ve: entra arriba' : sin ? 'Subiendo tus respuestas' : 'Guardado, Claude lo ve';
+  $('dgu').className = s ? '' : 'mal';
+  $('dsg').hidden = !faltan; $('dco').hidden = !todos.length || !!faltan;
+  // Quien entra desde un aparato nuevo ve el acceso aquí mismo, sin tener que buscarlo.
+  $(s ? 'asi' : 'dsi').append($('acceso'));
+  $('tacc').textContent = 'En este aparato no has entrado. Pon tu nombre y tu PIN del juego y Claude verá lo que contestes. Lo que ya hayas tocado aquí no se pierde.';
 }
-$('den').onclick = () => $('ent').onclick();
+$('dsg').onclick = () => {
+  puntos().forEach(guardarNota);
+  const p = aDecidir(puntos()).find(p => !contestado(p)); if (!p) return;
+  const c = $('d-' + p.id); c.closest('details').open = true; c.scrollIntoView({block: 'start'});
+};
 $('dco').onclick = async () => {
   puntos().forEach(guardarNota);
   const t = todosLosTextos(), texto = 'Ya he decidido en el menú.' + (Mejoras.sesion() ? '' : '\n\n' + t);

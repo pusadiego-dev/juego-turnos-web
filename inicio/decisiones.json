@@ -1,265 +1,264 @@
 {
- "titulo": "Tu partida del 30 de diciembre",
+ "titulo": "Qué hacemos ahora",
  "grupos": [
   {
-   "titulo": "Cruces y mapa",
+   "titulo": "Pueblos y hordas",
    "puntos": [
     {
-     "id": "cruce-solo",
-     "uid": "e4ec4380-ddcf-55c1-bd50-228d2a4173b3",
-     "titulo": "Que el camino no se elija sin querer",
-     "hoy": "Ibas acelerando y disparando, y entraste en la gasolinera sin elegirla. Lo más probable es que el clic de disparar también elija camino. No está comprobado.",
-     "tuya": "Que solo se elija con clic, y que haya unos segundos de pausa para no darle sin querer.",
-     "mia": "Un segundo en el que no se puede pulsar nada. Después, un clic marca el camino y el botón «Ir» lo confirma.",
-     "estado": "hecha"
-    },
-    {
-     "id": "camino-vacio",
-     "uid": "72582551-c44a-51e7-ab1f-5c89efb7a0fe",
-     "titulo": "Caminos en los que no hay nada",
-     "hoy": "Te salió «Sin parar, recto, no hay nada en este camino», que no es ni mejor ni peor que parar.",
-     "tuya": "Que todos los caminos tengan algo, o que alguno tenga una penalización.",
-     "mia": "Dos o tres caminos por cruce, y cada uno dice qué da y qué cuesta: gasolinera tranquila; banda dura, con carta rara o colgante de premio; sorpresa «?»; o un atajo sin tiendas y con mal suelo, que ahorra horas.",
-     "estado": "hecha"
-    },
-    {
-     "id": "mapa",
-     "uid": "1c97eb1e-c863-54bf-868a-584a581be806",
-     "titulo": "Reparto de las paradas",
-     "hoy": "Pusiste de ejemplo los mapas de Slay the Spire 2, con las tiendas y el descanso bien repartidos.",
-     "tuya": "Repartir bien tiendas y descansos por el recorrido.",
-     "mia": "Ver el mapa de toda la etapa desde el principio, no repetir la misma parada dos veces seguidas y tener siempre un taller antes del jefe.",
-     "estado": "hecha"
-    },
-    {
-     "id": "cruce-orden",
-     "uid": "bd6898f2-3d68-5388-9ddb-68a3dee7eb76",
-     "titulo": "Por dónde empezar con los cruces",
-     "hoy": "Solo cuenta si aceptas los cambios de arriba.",
-     "pregunta": "¿Qué hago primero?",
+     "id": "pueblo-tipo",
+     "uid": "2e929228-24f8-59bd-824a-4606ab50ba51",
+     "titulo": "Cómo se saquea un pueblo",
+     "dijo": "Matas a todos muy rápido, no notas peligro y te vas. Una idea: gente que defiende el pueblo, porque es su botín, y una cuenta atrás. Otra: un jefe que va a por el coche mientras saqueas.",
+     "propone": "Juntar las dos. Los defensores guardan el botín y la cuenta atrás es lo que tarda en llegar el jefe. Cuando llega, ataca al coche: te vas con lo que tengas o te quedas a por él y su colgante.",
+     "pregunta": "¿Cuál hacemos?",
      "opciones": [
       [
-       "poco",
-       "Primero la banda dura y el mapa completo, y lo pruebas (lo que te recomiendo)"
+       "juntas",
+       "Las dos juntas (la que recomiendo)"
       ],
       [
-       "todo",
-       "Todos los tipos de camino de una vez"
+       "defensores",
+       "Defensores y cuenta atrás, con penalización si se acaba el tiempo"
+      ],
+      [
+       "jefe",
+       "Cuenta atrás y jefe que ataca al coche"
+      ],
+      [
+       "hordas",
+       "Hordas como ahora, pero más difíciles"
       ]
-     ],
-     "estado": "hecha"
+     ]
+    },
+    {
+     "id": "pueblo-stats",
+     "uid": "10ac5477-dadb-58f4-bb66-0c0a0e4b6f65",
+     "titulo": "Estadísticas contra el reloj",
+     "dijo": "Te da igual ser más rápido o abrir antes una caja fuerte.",
+     "mia": "Con cuenta atrás, cada estadística te da más botín: correr más, abrir antes las cajas fuertes y cargar más peso."
+    },
+    {
+     "id": "pueblo-madera",
+     "uid": "bdd1e5f8-d4ed-5474-8d42-732252059f6e",
+     "titulo": "Casas tapiadas",
+     "dijo": "Arrancar la madera de las casas tapiadas, tardando y haciendo ruido. La tenías guardada.",
+     "mia": "Hacerlo a la vez que el cambio de los pueblos."
     }
    ]
   },
   {
-   "titulo": "Cambios de pantalla",
+   "titulo": "Personajes",
    "puntos": [
     {
-     "id": "cartel",
-     "uid": "c800c24d-e76c-5f3e-8990-f6b0dc7d2368",
-     "titulo": "Cartel con 3, 2, 1",
-     "hoy": "Al pasar de una parte a otra no te da tiempo a ver qué toca hacer.",
-     "tuya": "Un cartel que diga adónde vas («Entrando en intersección», «Empezamos carretera») con 3, 2, 1.",
-     "mia": "Añadir una línea con el objetivo, con la escena parada detrás y sin que funcione ningún botón hasta el final.",
-     "pregunta": "¿Dónde ponemos la cuenta atrás?",
+     "id": "personajes-vida",
+     "uid": "37154a37-6065-5006-90d4-84792bd07470",
+     "titulo": "Que importe la vida",
+     "dijo": "La vida de los personajes tiene que tener peso en la partida.",
+     "mia": "En el asalto, quien esté por debajo de la mitad de su vida roba una carta menos por ronda. Así curarse y dormir sirven de algo. El daño del asalto lo sigue recibiendo solo el vehículo."
+    },
+    {
+     "id": "personajes-stats",
+     "uid": "f5c46e0b-ecef-5545-9a28-10e165814d17",
+     "titulo": "Que importen las estadísticas",
+     "dijo": "Las estadísticas también dan un poco igual.",
+     "mia": "La estadística principal de cada oficio mejora un poco sus cartas en el asalto."
+    }
+   ]
+  },
+  {
+   "titulo": "Gasolina",
+   "puntos": [
+    {
+     "id": "gasolina-deposito",
+     "uid": "b3beb0d4-195b-52f8-bef7-413abe3ce2bc",
+     "titulo": "Cuánto dura el depósito",
+     "dijo": "Que la gasolina pese un poco más, para que la gasolinera sea una opción.",
+     "propone": "Depósito lleno para unos dos tramos, y ver en el mapa hasta dónde llegas.",
+     "pregunta": "¿Cuánto dura?",
      "opciones": [
       [
-       "todo",
-       "En todos los cambios, también en los cruces"
+       "dos",
+       "Unos dos tramos (lo que recomiendo)"
       ],
       [
-       "accion",
-       "Solo antes de la acción (carretera, hordas y asalto). En lo demás, un cartel de un segundo"
+       "uno-medio",
+       "Tramo y medio, más duro"
+      ],
+      [
+       "igual",
+       "Como ahora"
       ]
-     ],
-     "estado": "hecha"
+     ]
     },
     {
-     "id": "llegada",
-     "uid": "4c3b9bac-ab92-58dc-8b7d-2e6084be29c3",
-     "titulo": "Llegar conduciendo a las paradas",
-     "hoy": "Ahora eliges camino y apareces directamente dentro.",
-     "tuya": "Después de elegir, seguir conduciendo un poco, ver un cartel de que llegas al supermercado, 3, 2, 1, y entrar.",
-     "mia": "Entre 5 y 8 segundos sin enemigos, con una señal de carretera de verdad y el edificio al fondo. El coche frena solo. Al salir, lo mismo al revés.",
-     "estado": "hecha"
+     "id": "gasolina-bidones",
+     "uid": "44270219-8709-5057-b383-2c8de3e2fc9c",
+     "titulo": "Bidones y quedarse seco",
+     "mia": "Bidones de reserva que ocupan sitio en el maletero. Quedarse sin gasolina no te mata: lleva a la Última defensa."
     }
    ]
   },
   {
-   "titulo": "Carretera",
+   "titulo": "Dinero y tiendas",
    "puntos": [
     {
-     "id": "rampa",
-     "uid": "4354b3af-764c-5283-9301-3c74d2ad3844",
-     "titulo": "Caerte en una rampa",
-     "hoy": "Ahora apareces pasado el hueco y pierdes un 17 % de la vida máxima.",
-     "tuya": "Volver un poco antes de la rampa y repetir el salto.",
-     "mia": "Dejarte sitio para coger velocidad. Si fallas dos veces, apareces al otro lado para no quedarte atascado.",
-     "estado": "hecha"
+     "id": "tiendas-venden",
+     "uid": "c0c24d91-9452-5595-b5de-a4ee8d9cc524",
+     "titulo": "Que merezca la pena parar",
+     "dijo": "El dinero, las tiendas y los mercaderes dan igual. Prefieres no parar.",
+     "mia": "Pocas cosas, caras y que cambien la partida. Supermercado: cartas de un solo uso y curas. Garaje: reparar y mejoras que se notan en el asalto, como blindaje o maná. Gasolinera: gasolina, bidones y algún colgante."
     },
     {
-     "id": "reparar",
-     "uid": "2de97b2e-b2e3-5ae3-978e-30da82462200",
-     "titulo": "Reparar y para qué sirve la chatarra",
-     "hoy": "Se repara manteniendo Espacio, también en marcha. Primero van las ruedas y el motor, gratis. Después la carrocería: cada chatarra devuelve unos 4 de vida. El juego no avisa de nada de esto.",
-     "tuya": "Que se entienda para qué sirve la chatarra y si está arreglando el coche.",
-     "mia": "La pieza dañada parpadea con «Mantén ESPACIO para reparar». Mientras reparas, ves bajar la chatarra y llenarse la pieza, con sonido y chispas.",
-     "estado": "hecha"
-    },
-    {
-     "id": "lento",
-     "uid": "ca1c62cf-2eb2-595f-adcf-49f89e9e41d7",
-     "titulo": "Un coche reventado, más fácil de alcanzar",
-     "hoy": "Con el coche destrozado y en lo más difícil no te pillaban: solo tuviste un asalto en 40 km.",
-     "mia": "Que un coche muy dañado corra menos y sea más fácil que os asalten.",
-     "estado": "hecha"
-    },
-    {
-     "id": "parado",
-     "uid": "519a9472-9f0e-5257-8055-287f9ed89a6f",
-     "titulo": "Que vengan a por ti si te paras",
-     "hoy": "Con la moto te paraste y los enemigos no fueron a atraparte.",
-     "tuya": "Que vengan a pillarte cuando la moto se para, por lo que sea.",
-     "mia": "Si te quedas quieto más de un par de segundos con una banda cerca, te rodean y empieza el asalto.",
-     "estado": "hecha"
-    },
-    {
-     "id": "moto-loca",
-     "uid": "d94b6fe2-9b0a-5b28-8c20-a42942afa53b",
-     "titulo": "La moto que se descontrola",
-     "hoy": "Se puso a dar volteretas sin parar y se salió de la pantalla. El caos te gusta, pero con un límite.",
-     "tuya": "Cuando haga demasiadas locuras, que vuelva a la carretera parada y parpadeando, ponga «Arrancando 3, 2, 1» y siga.",
-     "mia": "Vuelve si se sale de la pantalla o lleva unos 2 segundos dando volteretas. Mientras parpadea nadie puede tocarla. Pierde un poco de vida, menos que al caerte en una rampa.",
-     "estado": "hecha"
+     "id": "tiendas-precios",
+     "uid": "781c6333-a820-5b10-b40b-7f81c4fd8df2",
+     "titulo": "Precios",
+     "hoy": "A los jugadores automáticos les sobraban unos 1.900 de dinero al final.",
+     "mia": "Ajustar precios y ganancias para que haya que elegir qué comprar."
     }
    ]
   },
   {
-   "titulo": "Final de la partida",
+   "titulo": "Cartas",
    "puntos": [
     {
-     "id": "avisos",
-     "uid": "6d7036e1-3280-57aa-9c88-e56fac16181e",
-     "titulo": "Avisar de que vas a morir",
-     "hoy": "El final llegó de repente y no supiste si era por la gasolina o por el coche. Fue el coche: se quedó a 0 de vida y no tenías las 10 de chatarra para volver a arrancarlo.",
-     "tuya": "Que quede claro que la partida se acaba si no arreglas el coche o no echas gasolina.",
-     "mia": "Avisos cuando quede poca vida, antes de que sea tarde.",
-     "estado": "hecha"
+     "id": "cartas-gancho",
+     "uid": "68a4a0b1-affa-5ecf-ac2e-938081927e49",
+     "titulo": "El gancho",
+     "dijo": "Tiene pocas sinergias y muchas veces solo quieres pasar el turno.",
+     "mia": "Que una a los demás: cartas que encajan con cualquier señal o cambian la que dejó otro. Y que todas hagan algo por sí solas."
     },
     {
-     "id": "defensa",
-     "uid": "8d690f29-e3c1-5583-8fd1-ace861978b02",
-     "titulo": "Última defensa",
-     "hoy": "Ahora, si el coche se para y no puedes arrancarlo, se acaba la partida.",
-     "tuya": "El coche se queda parado y hay una batalla de cartas. Si la ganas, reparas algo o consigues gasolina y sigues.",
-     "mia": "Salta al quedarte sin vida o sin gasolina, y la juegas con un 25 % de vida. Si ganas, tienes lo justo para seguir, con la vida que te quede. Si pierdes, se acaba la partida.",
-     "pregunta": "¿Cuántas veces puede salvarte?",
+     "id": "cartas-pasar",
+     "uid": "b285199d-ac0e-56c5-b0e6-938931cf2ff2",
+     "titulo": "Pasar turno",
+     "propone": "Que pasar dé algo pequeño, para que no sea un turno perdido.",
+     "pregunta": "¿Qué da?",
      "opciones": [
       [
-       "varias",
-       "Varias, y cada una más difícil dentro de la misma etapa"
+       "cambiar",
+       "Cambiar una carta de la mano por otra del mazo (lo que recomiendo)"
       ],
       [
-       "una",
-       "Solo una por partida"
-      ]
-     ],
-     "estado": "hecha"
-    },
-    {
-     "id": "resumen",
-     "uid": "f81353ac-a05d-5881-af3f-c1bdf74b9067",
-     "titulo": "Cómo se cuenta el final",
-     "hoy": "Te gusta morir, volver a empezar y tener mejoras, pero el final fue muy brusco.",
-     "tuya": "Un final que se entienda y no corte de golpe.",
-     "mia": "Una escena corta y un resumen: por qué has perdido, kilómetros, lo que has desbloqueado y un botón «Otra vez».",
-     "estado": "hecha"
-    }
-   ]
-  },
-  {
-   "titulo": "Asalto",
-   "puntos": [
-    {
-     "id": "mana",
-     "uid": "9a5970a5-0fd0-5526-a63b-bf47c8e01861",
-     "titulo": "Sobra maná",
-     "hoy": "Tienes tanto todo el rato que ganarlo o perderlo te da igual. Me pediste ideas.",
-     "pregunta": "¿Qué probamos?",
-     "opciones": [
-      [
-       "menos",
-       "Menos maná: la recarga baja de 8 a unos 5 y no se guarda, pero el que ganas con combos pasa entero (lo que te recomiendo)"
-      ],
-      [
-       "gastar",
-       "Dejarlo como está y poder gastar el que sobre en reforzar una carta"
+       "escudo",
+       "1 de escudo"
       ],
       [
        "nada",
-       "Ninguna de las dos"
+       "Nada, como ahora"
       ]
-     ],
-     "estado": "hecha"
+     ]
+    },
+    {
+     "id": "cartas-mazos",
+     "uid": "3a18dfae-280e-5239-9e28-e22040a1bc96",
+     "titulo": "Mazos del principio",
+     "mia": "Más sinergias desde el principio para los cuatro oficios."
+    },
+    {
+     "id": "cartas-dificultad",
+     "uid": "c8b720d8-9e5f-5f74-9be7-b4a051f89d09",
+     "titulo": "Enemigos que obliguen a pensar",
+     "mia": "Que bloqueen un hueco, roben maná o castiguen repetir carta, en vez de tener solo más vida."
     }
    ]
   },
   {
-   "titulo": "Posada",
+   "titulo": "Preguntas rápidas",
    "puntos": [
     {
-     "id": "puntos-fallo",
-     "uid": "aa2afd1f-9e4b-5356-b711-c4a4dad118b1",
-     "titulo": "Fallo: los puntos no se descuentan",
-     "hoy": "Compras una carta al tahúr, cambias de personaje, vuelves al primero y tiene los puntos otra vez.",
-     "tuya": "Arreglarlo.",
-     "estado": "hecha"
+     "id": "cartas-pueblo",
+     "uid": "e9f76b26-115e-5427-be66-da7c524b41f2",
+     "titulo": "Cartas que encuentras en los pueblos",
+     "pregunta": "¿Quién se las queda?",
+     "opciones": [
+      [
+       "ruleta",
+       "Ruleta, como ahora"
+      ],
+      [
+       "elegir",
+       "Lo elegís vosotros"
+      ]
+     ]
     },
     {
-     "id": "puntos-unicos",
-     "uid": "641ddb08-de8e-5cea-972d-7d03edb60591",
-     "titulo": "Unos solos puntos para todo",
-     "hoy": "Ahora el tahúr y el masaje van con puntos distintos.",
-     "tuya": "Unos puntos por personaje que valgan para todo, y verlos debajo de su nombre en la sala de la posada.",
-     "mia": "Que sean 5 puntos por personaje en cada posada.",
-     "estado": "hecha"
+     "id": "persecucion",
+     "uid": "44316d1b-c1c8-5588-97da-4781d0117617",
+     "titulo": "Persecución en carretera",
+     "hoy": "Si no la has jugado desde las 12:53 de hoy, déjala para luego.",
+     "pregunta": "¿Cómo la ves?",
+     "opciones": [
+      [
+       "facil",
+       "Fácil"
+      ],
+      [
+       "bien",
+       "Bien"
+      ],
+      [
+       "dificil",
+       "Demasiado difícil"
+      ]
+     ]
     },
     {
-     "id": "puntos-guardar",
-     "uid": "2e46264d-c38f-5e1d-bb9c-02eaa1983471",
-     "titulo": "Guardar los que sobren",
-     "hoy": "Ahora los puntos que no gastas se pierden.",
-     "tuya": "Guardarlos para la siguiente posada.",
-     "mia": "Guardar 2 como mucho por personaje, y verlo antes de salir.",
-     "estado": "hecha"
-    },
-    {
-     "id": "cama",
-     "uid": "9b214980-a69e-52c1-8b39-0441d2c9c18e",
-     "titulo": "La cama",
-     "hoy": "La pulsaste para ver qué era, se aplicó al momento y perdiste las demás opciones.",
-     "tuya": "Que la cama siga siendo una elección: o mejoras, o recuperas vida.",
-     "mia": "Cada punto recupera un cuarto de la vida. Ves lo que hace antes de confirmar, y puedes deshacerlo hasta que salgas de la posada.",
-     "estado": "hecha"
-    },
-    {
-     "id": "cama-mana",
-     "uid": "fb8dea5b-517b-5d27-8e79-508ab337dd6c",
-     "titulo": "Que dormir merezca la pena",
-     "hoy": "La vida de los personajes solo cuenta en los pueblos, así que a veces dormir no sirve de mucho.",
-     "mia": "La posada dice qué viene después. Y si gastas 2 puntos o más en la cama, tienes 1 de maná más en el tramo siguiente.",
-     "estado": "hecha"
+     "id": "banda-desierto",
+     "uid": "25ebf50a-68b8-556a-a388-865568fa7687",
+     "titulo": "Color de la banda del desierto",
+     "pregunta": "¿Cuál prefieres?",
+     "opciones": [
+      [
+       "rojo",
+       "Rojo, como ahora"
+      ],
+      [
+       "amarillo",
+       "Amarillo"
+      ]
+     ]
     }
    ]
   },
   {
-   "titulo": "Tiendas y mejoras",
+   "titulo": "Más adelante",
    "puntos": [
     {
-     "id": "tiendas",
-     "uid": "152fb4a5-1c9c-5014-a3f7-c64874e66e18",
-     "titulo": "Pantallas de tiendas, mejoras y compra",
-     "hoy": "Las ves muy desorganizadas y no viste el colgante de la gasolinera, que estaba arriba. Esperan los diseños que vas a hacer en Photoshop, así que aquí no hay nada que decidir. Si quieres dejar algo dicho, usa el comentario."
+     "id": "orden",
+     "uid": "d7021923-d9e9-5386-ab7f-7676e7618238",
+     "titulo": "Después de pulir cartas y carretera",
+     "pregunta": "¿Qué quieres antes?",
+     "opciones": [
+      [
+       "mapa",
+       "Mapa en papel de cada etapa"
+      ],
+      [
+       "conductor",
+       "Modo de un jugador, «El conductor»"
+      ],
+      [
+       "online",
+       "Jugar esta versión online los cuatro"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Lo que espero de ti",
+   "puntos": [
+    {
+     "id": "tuyo-pantallas",
+     "uid": "73a5242f-1db7-5cf5-add1-d23e24cf8f48",
+     "titulo": "Diseños de las pantallas",
+     "hoy": "Las tiendas y las demás pantallas se colocarán según tus diseños de Photoshop. Cuando quieras."
+    },
+    {
+     "id": "tuyo-personajes",
+     "uid": "012d59be-0160-54fd-921a-b26dcc679b5e",
+     "titulo": "Personajes",
+     "hoy": "Boceto e historia de los personajes, cuando quieras."
     }
    ]
   }

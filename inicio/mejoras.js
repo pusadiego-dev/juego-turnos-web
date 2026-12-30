@@ -87,6 +87,7 @@ const Mejoras = (() => {
     },
     lista: () => Object.values(datos).filter(m => !m.borrada && m.tema !== DECISIONES).sort((a, b) => new Date(a.creada) - new Date(b.creada)),
     sesion: () => sesion,
+    sinSubir: () => Object.values(datos).filter(m => m.sucio).length,
     alCambiar(f) { avisar = f; }, alFallar(f) { quejarse = f; },
     sincronizar,
     crear({texto, tema, donde, foto}) {
