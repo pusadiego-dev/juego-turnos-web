@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T11:50:10+00:00",
+ "actualizado": "2026-12-30T12:53:10+00:00",
  "partes": [
   {
    "id": "partida",
@@ -8,8 +8,8 @@
    "estado": "probar",
    "ruta": "partida/",
    "foto": "partida.png",
-   "hay": "Huida entera. Mapa antes de arrancar, tooltips junto al ratón, pueblo con miniboss, llegadas sin cuenta atrás, cartas que quedan fijas, ruleta para la carta, bandas que os alcanzan en carretera y colores nuevos.",
-   "falta": "Tus diseños de las tiendas, el mapa en papel y jugarla entre varios."
+   "hay": "La huida entera, con mapa de caminos, asaltos por turnos y, ahora, el jefe de cada etapa y la banda dura esperando en una barricada",
+   "falta": "Jugar en línea con amigos y el diseño de las tiendas"
   },
   {
    "id": "salida",
