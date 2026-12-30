@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T11:14:40+00:00",
+ "actualizado": "2026-12-30T11:50:10+00:00",
  "partes": [
   {
    "id": "partida",
@@ -8,8 +8,8 @@
    "estado": "probar",
    "ruta": "partida/",
    "foto": "partida.png",
-   "hay": "Todo unido, de La Salida a Villarraso, con lo que decidiste el 30 de diciembre: cruces con clic e «Ir», mapa de la etapa, carteles con 3, 2, 1, llegar conduciendo, Última defensa, final con resumen, menos maná y posada con puntos que se guardan. Hay una huida corta.",
-   "falta": "Tus diseños de las pantallas de tiendas. Y jugar online."
+   "hay": "Huida entera. Mapa antes de arrancar, tooltips junto al ratón, pueblo con miniboss, llegadas sin cuenta atrás, cartas que quedan fijas, ruleta para la carta, bandas que os alcanzan en carretera y colores nuevos.",
+   "falta": "Tus diseños de las tiendas, el mapa en papel y jugarla entre varios."
   },
   {
    "id": "salida",
