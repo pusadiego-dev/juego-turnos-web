@@ -29,7 +29,7 @@
        "Hordas como ahora, pero más difíciles"
       ]
      ],
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "pueblo-stats",
@@ -37,7 +37,7 @@
      "titulo": "Estadísticas contra el reloj",
      "dijo": "Te da igual ser más rápido o abrir antes una caja fuerte.",
      "mia": "Con cuenta atrás, cada estadística te da más botín: correr más, abrir antes las cajas fuertes y cargar más peso.",
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "pueblo-madera",
@@ -45,7 +45,7 @@
      "titulo": "Casas tapiadas",
      "dijo": "Arrancar la madera de las casas tapiadas, tardando y haciendo ruido. La tenías guardada.",
      "mia": "Hacerlo a la vez que el cambio de los pueblos.",
-     "estado": "en marcha"
+     "estado": "hecha"
     }
    ]
   },
@@ -94,14 +94,14 @@
        "Como ahora"
       ]
      ],
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "gasolina-bidones",
      "uid": "44270219-8709-5057-b383-2c8de3e2fc9c",
      "titulo": "Bidones y quedarse seco",
      "mia": "Bidones de reserva que ocupan sitio en el maletero. Quedarse sin gasolina no te mata: lleva a la Última defensa.",
-     "estado": "en marcha"
+     "estado": "hecha"
     }
    ]
   },
@@ -114,7 +114,7 @@
      "titulo": "Que merezca la pena parar",
      "dijo": "El dinero, las tiendas y los mercaderes dan igual. Prefieres no parar.",
      "mia": "Pocas cosas, caras y que cambien la partida. Supermercado: cartas de un solo uso y curas. Garaje: reparar y mejoras que se notan en el asalto, como blindaje o maná. Gasolinera: gasolina, bidones y algún colgante.",
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "tiendas-precios",
@@ -122,7 +122,7 @@
      "titulo": "Precios",
      "hoy": "A los jugadores automáticos les sobraban unos 1.900 de dinero al final.",
      "mia": "Ajustar precios y ganancias para que haya que elegir qué comprar.",
-     "estado": "en marcha"
+     "estado": "hecha"
     }
    ]
   },
@@ -193,7 +193,7 @@
        "Lo elegís vosotros"
       ]
      ],
-     "estado": "en marcha"
+     "estado": "hecha"
     },
     {
      "id": "persecucion",

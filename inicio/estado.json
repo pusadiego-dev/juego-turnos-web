@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T12:53:10+00:00",
+ "actualizado": "2026-12-30T14:43:24+00:00",
  "partes": [
   {
    "id": "partida",
@@ -8,8 +8,8 @@
    "estado": "probar",
    "ruta": "partida/",
    "foto": "partida.png",
-   "hay": "La huida entera, con mapa de caminos, asaltos por turnos y, ahora, el jefe de cada etapa y la banda dura esperando en una barricada",
-   "falta": "Jugar en línea con amigos y el diseño de las tiendas"
+   "hay": "La huida entera: carretera, asaltos por turnos, tiendas, pueblos con guardias y cuenta atrás, posada y tres etapas. La gasolina da para dos tramos y el mapa enseña hasta dónde llegáis.",
+   "falta": "Jugar online los cuatro y los diseños de pantalla de Diego."
   },
   {
    "id": "salida",
