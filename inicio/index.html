@@ -133,6 +133,7 @@ dialog form{display:grid;gap:14px}
 <section id="decisiones" hidden><div class="an"><h2 id="dti"></h2><p class="gris">Todo lo que me has contado y lo que te propongo, por momento del juego. Contesta lo que quieras y en el orden que quieras: se guarda solo. No cambio nada del juego hasta que me lo digas.</p>
 <p class="aviso" id="dsi" hidden>De momento se guarda solo en este navegador. <button class="sin" id="den">Entra con tu nombre</button> para que Claude vea tus respuestas.</p>
 <div id="ld"></div>
+<details id="dcu" hidden><summary id="dcs"></summary><ul id="dcl"></ul></details>
 <div class="dfi"><p id="dre"></p><button class="pri" id="dco">Copiar aviso para el chat</button></div></div></section>
 <section id="partes"><div class="an"><h2>Qué se puede probar</h2><p class="gris">Dentro de cada prueba, el botón amarillo de la derecha (o la tecla F2) para la partida y apunta una mejora.</p>
 <div id="lp" style="margin-top:18px"></div>
@@ -252,9 +253,12 @@ function pintarMejoras() {
 // Decisiones: se pintan una vez y después solo se actualizan, para no perder lo que se está escribiendo.
 let dec = null;
 const partesDe = p => ['tuya', 'mia', 'opciones'].filter(k => p[k]);
-const puntos = () => dec ? dec.grupos.flatMap(g => g.puntos) : [];
+const puntos = () => dec ? dec.grupos.flatMap(vivos) : [];
 const aDecidir = l => l.filter(p => partesDe(p).length);
-const contestado = p => { const r = Mejoras.respuesta(p.uid); return partesDe(p).every(k => r[k === 'opciones' ? 'op' : k]); };
+// Aceptar o rechazar una de las dos ideas ya cuenta: la de Claude suele completar la de Diego.
+const contestado = p => { const r = Mejoras.respuesta(p.uid); return (!(p.tuya || p.mia) || !!(r.tuya || r.mia)) && (!p.opciones || !!r.op); };
+// Cada punto puede llevar estado: "en marcha" sale en la línea plegada y "hecha" ya no sale.
+const vivos = g => g.puntos.filter(p => !p.estado);
 const esperas = new Map();
 function responder(p, c) {
   const r = {...Mejoras.respuesta(p.uid), ...c};
@@ -264,8 +268,11 @@ function responder(p, c) {
 function guardarNota(p) { const t = $('dn-' + p.id); clearTimeout(esperas.get(p.id)); if (esperas.delete(p.id)) responder(p, {nota: t.value.trim()}); }
 function montarDecisiones() {
   $('dti').textContent = dec.titulo;
-  $('ld').replaceChildren(...dec.grupos.map((g, i) => el('details', {open: !i}, el('summary', {}, el('h3', {textContent: g.titulo}), el('span', {className: 'gris'})),
-    ...g.puntos.map(p => {
+  const grupos = dec.grupos.filter(g => vivos(g).length), haciendo = dec.grupos.flatMap(g => g.puntos).filter(p => p.estado === 'en marcha');
+  $('dcu').hidden = !haciendo.length; $('dcs').textContent = haciendo.length === 1 ? 'Ver el punto que está haciendo Claude' : `Ver los ${haciendo.length} puntos que está haciendo Claude`;
+  $('dcl').replaceChildren(...haciendo.map(p => el('li', {textContent: p.titulo})));
+  $('ld').replaceChildren(...grupos.map((g, i) => el('details', {open: !i && aDecidir(vivos(g)).length > 0}, el('summary', {}, el('h3', {textContent: g.titulo}), el('span', {className: 'gris'})),
+    ...vivos(g).map(p => {
       const c = el('div', {className: 'pun', id: 'd-' + p.id}, el('h4', {textContent: p.titulo}), el('p', {className: 'gris', textContent: p.hoy}));
       const boton = (campo, valor, texto, clase) => { const b = el('button', {type: 'button', className: clase || '', textContent: texto, onclick: () => responder(p, {[campo]: Mejoras.respuesta(p.uid)[campo] === valor ? '' : valor})}); b.dataset.campo = campo; b.dataset.valor = valor; return b; };
       for (const [k, t] of [['tuya', 'Tu idea'], ['mia', p.tuya ? 'Lo que añade Claude' : 'Propuesta de Claude']]) if (p[k]) {
@@ -290,13 +297,14 @@ function pintarDecisiones() {
     for (const b of $('d-' + p.id).querySelectorAll('button[data-campo]')) b.setAttribute('aria-pressed', r[b.dataset.campo] === b.dataset.valor);
     if (document.activeElement !== n && !esperas.has(p.id)) n.value = r.nota || '';
   }
-  dec.grupos.forEach((g, i) => {
-    const l = aDecidir(g.puntos), h = l.filter(contestado).length, s = $('ld').children[i].querySelector('summary span');
+  dec.grupos.filter(g => vivos(g).length).forEach((g, i) => {
+    const l = aDecidir(vivos(g)), h = l.filter(contestado).length, s = $('ld').children[i].querySelector('summary span');
     s.textContent = !l.length ? 'Nada que decidir' : h === l.length ? 'Todo contestado' : `${h} de ${l.length} contestados`;
     s.className = l.length && h === l.length ? 'ok' : 'gris';
   });
   $('cde').textContent = faltan || '';
-  $('dre').textContent = faltan ? `Llevas ${todos.length - faltan} de ${todos.length} puntos contestados.` : 'Lo has contestado todo.';
+  $('dre').textContent = faltan ? `Llevas ${todos.length - faltan} de ${todos.length} puntos contestados.` : todos.length ? 'Lo has contestado todo.' : 'No tienes nada pendiente de decidir.';
+  $('dco').hidden = !todos.length;
   $('dsi').hidden = !!Mejoras.sesion();
 }
 $('den').onclick = () => $('ent').onclick();
@@ -382,11 +390,11 @@ async function leerDecisiones() {
   if (!d || JSON.stringify(d) === JSON.stringify(dec) || $('ld').contains(document.activeElement)) return;
   // Al llegar puntos nuevos se conservan los grupos abiertos y lo que se estuviera escribiendo.
   puntos().forEach(guardarNota);
-  const abiertos = dec && new Set(dec.grupos.filter((g, i) => $('ld').children[i].open).map(g => g.titulo));
+  const abiertos = dec && new Set([...$('ld').children].filter(d => d.open).map(d => d.querySelector('h3').textContent));
   dec = d.grupos.length ? d : null;
   if (!dec) return;
   montarDecisiones();
-  if (abiertos) dec.grupos.forEach((g, i) => $('ld').children[i].open = abiertos.has(g.titulo));
+  if (abiertos) for (const d of $('ld').children) d.open = abiertos.has(d.querySelector('h3').textContent);
 }
 async function leerEstado() {
   try { const r = await fetch('estado.json?t=' + Date.now()); if (!r.ok) throw 0; est = await r.json(); await leerDecisiones(); pintar(); }

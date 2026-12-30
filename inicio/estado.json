@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T23:32:49+00:00",
+ "actualizado": "2026-12-30T10:43:02+00:00",
  "partes": [
   {
    "id": "partida",
@@ -8,8 +8,8 @@
    "estado": "probar",
    "ruta": "partida/",
    "foto": "partida.png",
-   "hay": "Todo unido, de La Salida a Villarraso: carretera con paradas en los cruces, asalto por turnos, tiendas, pueblos, posada y tres jefes. Lo que compras, saqueas y mejoras va contigo, y ahora hay 18 colgantes de retrovisor. Se guarda sola. Hay una huida corta para probarla entera.",
-   "falta": "Que la juegues y digas si cuesta demasiado o poco. Falta jugar online."
+   "hay": "Todo unido, de La Salida a Villarraso: carretera con paradas en los cruces, asalto por turnos, tiendas, pueblos, posada, tres jefes y 18 colgantes. Se guarda sola. Hay una huida corta para probarla entera.",
+   "falta": "Lo que decidiste el 30 de diciembre: se está haciendo. Y jugar online."
   },
   {
    "id": "salida",
