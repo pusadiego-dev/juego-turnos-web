@@ -103,6 +103,14 @@ const Mejoras = (() => {
     cambiar(id, c) { this.cambiarVarias([id], c); },
     cambiarVarias(ids, c) { refrescar(); for (const id of ids) if (datos[id]) { Object.assign(datos[id], c); tocar(datos[id]); } guardar(); avisar(); sincronizar(false); },
     borrar(id) { refrescar(); const m = datos[id]; if (!m) return; if (sesion) { m.borrada = true; tocar(m); } else delete datos[id]; guardar(); avisar(); sincronizar(false); },
+    // Quita sin preguntar las que ya están hechas y contestadas: de aquí y, con la sesión abierta, del servidor.
+    limpiar(ids) {
+      refrescar();
+      const van = ids.filter(id => datos[id] && !datos[id].borrada);
+      if (!van.length) return;
+      for (const id of van) if (sesion) { datos[id].borrada = true; tocar(datos[id]); } else delete datos[id];
+      guardar(); sincronizar();
+    },
     async foto(m) {
       if (typeof m.foto === 'string') return m.foto;
       if (!fotos.has(m.id) && sesion) fotos.set(m.id, pedir('mejora_foto', {p_token: sesion.token, p_id: m.id}).then(r => { if (r.error) fotos.delete(m.id); return r.foto || null; }));

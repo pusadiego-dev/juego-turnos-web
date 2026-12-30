@@ -1,112 +1,530 @@
 {
- "actualizado": "2026-12-30T14:43:24+00:00",
+ "actualizado": "2026-12-30T14:59:29+00:00",
  "partes": [
   {
    "id": "partida",
-   "nombre": "Partida seguida",
-   "tema": "Partida seguida",
+   "nombre": "Partida completa",
+   "tema": "Partida completa",
    "estado": "probar",
    "ruta": "partida/",
    "foto": "partida.png",
    "hay": "La huida entera: carretera, asaltos por turnos, tiendas, pueblos con guardias y cuenta atrás, posada y tres etapas. La gasolina da para dos tramos y el mapa enseña hasta dónde llegáis.",
    "falta": "Jugar online los cuatro y los diseños de pantalla de Diego."
-  },
-  {
-   "id": "salida",
-   "nombre": "Pantalla de inicio",
-   "tema": "Pantalla de inicio",
-   "estado": "probar",
-   "ruta": "salida/",
-   "foto": "salida.png",
-   "hay": "Tus dos pantallas: vehículos con dificultad e iconos, y personajes por oficio (3 por tipo). Desde aquí sale la huida entera: carretera, pueblo y etapa siguiente, hasta Villarraso.",
-   "falta": "Jugar con amigos y más caras distintas."
-  },
-  {
-   "id": "carretera",
-   "nombre": "Carretera",
-   "tema": "Carretera",
-   "estado": "probar",
-   "ruta": "carretera/",
-   "foto": "carretera.png",
-   "hay": "Tres etapas con su bioma: campos, desierto (arena y tormentas) y montaña (hielo y niebla), cada una con su banda. Al llegar al final entras en el pueblo de esa etapa y sigues a la siguiente.",
-   "falta": "Es la carretera suelta. Con asaltos, jefes y paradas se juega en la Partida seguida."
-  },
-  {
-   "id": "rondas",
-   "nombre": "Asalto",
-   "tema": "Asalto",
-   "estado": "probar",
-   "ruta": "rondas/",
-   "foto": "asalto.png",
-   "hay": "Reglas, nombres y cartas nuevas, combos como un puzle, enemigos con habilidades, tres jefes y un viaje de seis asaltos con premios, mejoras y álbum",
-   "falta": "Es la versión anterior del asalto. En la Partida seguida se juega por turnos."
-  },
-  {
-   "id": "turnos",
-   "nombre": "Asalto por turnos, a prueba",
-   "tema": "Asalto por turnos",
-   "estado": "probar",
-   "ruta": "turnos/",
-   "foto": "turnos.png",
-   "hay": "Tres turnos por ronda cada uno, marcados con bolitas bajo su cara: pones una carta o pasas. Pasan 2 de maná como mucho, los enemigos tienen menos vida y las señales del principio encajan en círculo.",
-   "falta": "Que lo compares con el asalto de siempre y digas con qué reglas te quedas."
-  },
-  {
-   "id": "pueblo",
-   "nombre": "Pueblo abandonado con hordas",
-   "tema": "Pueblo con hordas",
-   "estado": "probar",
-   "ruta": "pueblo/",
-   "foto": "pueblo.png",
-   "hay": "Un pueblo por etapa, con enemigos nuevos en el desierto y la montaña, y el segundo jefe, La Campanera, en el desierto. Se llega desde la carretera o se elige la etapa aquí.",
-   "falta": "Jugarlo online, el pueblo pequeño a mitad de etapa y ajustar la dificultad cuando lo juegues."
-  },
-  {
-   "id": "paradas",
-   "nombre": "Garaje, gasolinera, supermercado y autostop",
-   "tema": "Las demás paradas",
-   "estado": "probar",
-   "hay": "Las cuatro pantallas, con precios y mejoras distintos en llanura, desierto y montaña. Arriba cambias de bioma.",
-   "falta": "Ya están en la Partida seguida. Esperan tus diseños de las pantallas.",
-   "ruta": "paradas/",
-   "foto": "paradas.png"
-  },
-  {
-   "id": "posada",
-   "nombre": "Posada",
-   "tema": "Posada",
-   "estado": "probar",
-   "hay": "Tahúr con las cartas nuevas, que también mejora las del mazo; masaje, cama, equiparse, ver el camino y pasar 8 horas.",
-   "falta": "Que cartas, estadísticas y armas cuenten en la carretera, el asalto y el pueblo. Y jugarla online.",
-   "ruta": "paradas/?posada",
-   "foto": "posada.png"
   }
  ],
- "antiguas": [
+ "secciones": [
   {
-   "id": "parada",
-   "nombre": "Parada a pie con compañeros, la base del pueblo",
-   "ruta": "parada/"
+   "id": "carretera",
+   "n": "Carretera",
+   "foto": "carretera.png",
+   "t": "Un tramo entero, con sus cruces, asaltos y paradas. Elige por qué suelo empieza.",
+   "dificultad": true,
+   "filas": [
+    {
+     "n": "Etapa 1: Llanura",
+     "o": [
+      {
+       "id": "c_paramo",
+       "n": "Asfalto seco",
+       "t": "El páramo: un salto y algo de tierra",
+       "q": "momento=tramo&e=1&p=paramo"
+      },
+      {
+       "id": "c_vado",
+       "n": "Barro y lluvia",
+       "t": "El vado: el suelo resbala casi todo el rato",
+       "q": "momento=tramo&e=1&p=vado"
+      },
+      {
+       "id": "c_granjas",
+       "n": "Asfalto y tierra",
+       "t": "Las granjas: caminos entre campos",
+       "q": "momento=tramo&e=1&p=granjas"
+      },
+      {
+       "id": "c_vieja",
+       "n": "De noche y lloviendo",
+       "t": "La carretera vieja: se ve poco y hay baches",
+       "q": "momento=tramo&e=1&p=vieja"
+      },
+      {
+       "id": "c_viaducto",
+       "n": "Saltos y mucha banda",
+       "t": "El viaducto roto: dos saltos",
+       "q": "momento=tramo&e=1&p=viaducto"
+      },
+      {
+       "id": "trampas1",
+       "n": "Con trampas",
+       "t": "Motos con gancho y tiras de pinchos seguras",
+       "q": "momento=trampas&e=1"
+      },
+      {
+       "id": "seco1",
+       "n": "Casi sin gasolina",
+       "t": "Os quedáis secos enseguida, con un bidón",
+       "q": "momento=seco&e=1"
+      },
+      {
+       "id": "camino_jefe1",
+       "n": "Hasta el jefe",
+       "t": "El Trapero os corta el paso con su barricada",
+       "q": "momento=tramo_jefe&e=1"
+      }
+     ]
+    },
+    {
+     "n": "Etapa 2: Desierto",
+     "o": [
+      {
+       "id": "c_salinas",
+       "n": "Asfalto y arena",
+       "t": "Las salinas: la primera tormenta",
+       "q": "momento=tramo&e=2&p=salinas"
+      },
+      {
+       "id": "c_dunas",
+       "n": "Arena y tormentas",
+       "t": "Mar de dunas: dos tormentas",
+       "q": "momento=tramo&e=2&p=dunas"
+      },
+      {
+       "id": "c_canon",
+       "n": "Tierra y saltos",
+       "t": "El cañón: dos saltos y una tormenta corta",
+       "q": "momento=tramo&e=2&p=canon"
+      },
+      {
+       "id": "c_pozos",
+       "n": "De noche con arena",
+       "t": "Los pozos: mucha banda",
+       "q": "momento=tramo&e=2&p=pozos"
+      },
+      {
+       "id": "c_espejismo",
+       "n": "Tormenta larga",
+       "t": "El espejismo: tormenta y saltos",
+       "q": "momento=tramo&e=2&p=espejismo"
+      },
+      {
+       "id": "trampas2",
+       "n": "Con trampas",
+       "t": "Motos con gancho y tiras de pinchos seguras",
+       "q": "momento=trampas&e=2"
+      },
+      {
+       "id": "seco2",
+       "n": "Casi sin gasolina",
+       "t": "Os quedáis secos enseguida, con un bidón",
+       "q": "momento=seco&e=2"
+      },
+      {
+       "id": "camino_jefe2",
+       "n": "Hasta el jefe",
+       "t": "La Trituradora os corta el paso con su barricada",
+       "q": "momento=tramo_jefe&e=2"
+      }
+     ]
+    },
+    {
+     "n": "Etapa 3: Montaña",
+     "o": [
+      {
+       "id": "c_umbria",
+       "n": "Curvas y algo de hielo",
+       "t": "La umbría: las primeras placas",
+       "q": "momento=tramo&e=3&p=umbria"
+      },
+      {
+       "id": "c_puerto",
+       "n": "Nieve",
+       "t": "Puerto de las nieves: cuestas y un salto",
+       "q": "momento=tramo&e=3&p=puerto"
+      },
+      {
+       "id": "c_ventisca",
+       "n": "Nieve y niebla",
+       "t": "La ventisca: niebla cerrada",
+       "q": "momento=tramo&e=3&p=ventisca"
+      },
+      {
+       "id": "c_glaciar",
+       "n": "Hielo",
+       "t": "El glaciar: placas por todas partes",
+       "q": "momento=tramo&e=3&p=glaciar"
+      },
+      {
+       "id": "c_cornisa",
+       "n": "De noche, curvas y niebla",
+       "t": "La cornisa: la más difícil",
+       "q": "momento=tramo&e=3&p=cornisa"
+      },
+      {
+       "id": "trampas3",
+       "n": "Con trampas",
+       "t": "Motos con gancho y tiras de pinchos seguras",
+       "q": "momento=trampas&e=3"
+      },
+      {
+       "id": "seco3",
+       "n": "Casi sin gasolina",
+       "t": "Os quedáis secos enseguida, con un bidón",
+       "q": "momento=seco&e=3"
+      },
+      {
+       "id": "camino_jefe3",
+       "n": "Hasta el jefe",
+       "t": "La Grúa os corta el paso con su barricada",
+       "q": "momento=tramo_jefe&e=3"
+      }
+     ]
+    }
+   ]
   },
   {
-   "id": "asalto",
-   "nombre": "Asalto antiguo, con 18 cartas",
-   "ruta": "asalto/"
+   "id": "cartas",
+   "n": "Combate de cartas",
+   "foto": "cartas.png",
+   "t": "El asalto por turnos, directo. Lleváis las cartas y mejoras que se suelen tener en esa etapa.",
+   "filas": [
+    {
+     "n": "Etapa 1: Llanura",
+     "o": [
+      {
+       "id": "facil1",
+       "n": "Fácil",
+       "t": "Pocos enemigos y flojos",
+       "q": "momento=facil&e=1"
+      },
+      {
+       "id": "normal1",
+       "n": "Normal",
+       "t": "Una banda como las de la partida",
+       "q": "momento=asalto&e=1"
+      },
+      {
+       "id": "dura1",
+       "n": "Difícil",
+       "t": "La banda dura, con mejor premio",
+       "q": "momento=dura&e=1"
+      },
+      {
+       "id": "jefe1",
+       "n": "Jefe: El Trapero",
+       "t": "Os roba cartas",
+       "q": "momento=jefe&e=1"
+      },
+      {
+       "id": "defensa1",
+       "n": "Última defensa",
+       "t": "El vehículo parado y con un cuarto de vida",
+       "q": "momento=defensa&e=1"
+      }
+     ]
+    },
+    {
+     "n": "Etapa 2: Desierto",
+     "o": [
+      {
+       "id": "facil2",
+       "n": "Fácil",
+       "t": "Pocos enemigos y flojos",
+       "q": "momento=facil&e=2"
+      },
+      {
+       "id": "normal2",
+       "n": "Normal",
+       "t": "Una banda como las de la partida",
+       "q": "momento=asalto&e=2"
+      },
+      {
+       "id": "dura2",
+       "n": "Difícil",
+       "t": "La banda dura, con mejor premio",
+       "q": "momento=dura&e=2"
+      },
+      {
+       "id": "jefe2",
+       "n": "Jefe: La Trituradora",
+       "t": "A media vida se blinda",
+       "q": "momento=jefe&e=2"
+      },
+      {
+       "id": "defensa2",
+       "n": "Última defensa",
+       "t": "El vehículo parado y con un cuarto de vida",
+       "q": "momento=defensa&e=2"
+      }
+     ]
+    },
+    {
+     "n": "Etapa 3: Montaña",
+     "o": [
+      {
+       "id": "facil3",
+       "n": "Fácil",
+       "t": "Pocos enemigos y flojos",
+       "q": "momento=facil&e=3"
+      },
+      {
+       "id": "normal3",
+       "n": "Normal",
+       "t": "Una banda como las de la partida",
+       "q": "momento=asalto&e=3"
+      },
+      {
+       "id": "dura3",
+       "n": "Difícil",
+       "t": "La banda dura, con mejor premio",
+       "q": "momento=dura&e=3"
+      },
+      {
+       "id": "jefe3",
+       "n": "Jefe: La Grúa",
+       "t": "Solo la dañan los combos",
+       "q": "momento=jefe&e=3"
+      },
+      {
+       "id": "defensa3",
+       "n": "Última defensa",
+       "t": "El vehículo parado y con un cuarto de vida",
+       "q": "momento=defensa&e=3"
+      }
+     ]
+    }
+   ]
   },
   {
-   "id": "nuevo",
-   "nombre": "Viaje corto con oleadas y jefe",
-   "ruta": "nuevo/"
+   "id": "pueblos",
+   "n": "Pueblos",
+   "foto": "pueblo.png",
+   "t": "A pie: guardias, cuenta atrás y botín.",
+   "filas": [
+    {
+     "n": "Etapa 1: Llanura",
+     "o": [
+      {
+       "id": "pueblo1",
+       "n": "Pueblo pequeño",
+       "t": "A los 70 segundos llegan refuerzos",
+       "q": "momento=pueblo&e=1"
+      },
+      {
+       "id": "elite1",
+       "n": "Con miniboss",
+       "t": "Llega a los 85 segundos y va a por el vehículo",
+       "q": "momento=elite&e=1"
+      },
+      {
+       "id": "grande1",
+       "n": "Pueblo grande",
+       "t": "El del final de la etapa",
+       "q": "momento=grande&e=1"
+      }
+     ]
+    },
+    {
+     "n": "Etapa 2: Desierto",
+     "o": [
+      {
+       "id": "pueblo2",
+       "n": "Pueblo pequeño",
+       "t": "A los 70 segundos llegan refuerzos",
+       "q": "momento=pueblo&e=2"
+      },
+      {
+       "id": "elite2",
+       "n": "Con miniboss",
+       "t": "Llega a los 85 segundos y va a por el vehículo",
+       "q": "momento=elite&e=2"
+      },
+      {
+       "id": "grande2",
+       "n": "Pueblo grande",
+       "t": "El del final de la etapa",
+       "q": "momento=grande&e=2"
+      }
+     ]
+    },
+    {
+     "n": "Etapa 3: Montaña",
+     "o": [
+      {
+       "id": "pueblo3",
+       "n": "Pueblo pequeño",
+       "t": "A los 70 segundos llegan refuerzos",
+       "q": "momento=pueblo&e=3"
+      },
+      {
+       "id": "elite3",
+       "n": "Con miniboss",
+       "t": "Llega a los 85 segundos y va a por el vehículo",
+       "q": "momento=elite&e=3"
+      }
+     ]
+    }
+   ]
   },
   {
-   "id": "coche",
-   "nombre": "Juego del coche por turnos, el que probasteis los cuatro",
-   "ruta": "coche/"
+   "id": "comerciantes",
+   "n": "Comerciantes y posada",
+   "foto": "tiendas.png",
+   "t": "Con dinero para gastar, el vehículo a media vida y la gente herida. Los precios cambian en cada etapa.",
+   "filas": [
+    {
+     "n": "Etapa 1: Llanura",
+     "o": [
+      {
+       "id": "garaje1",
+       "n": "Garaje",
+       "t": "Reparar y mejorar piezas",
+       "q": "momento=garaje&e=1"
+      },
+      {
+       "id": "gasolinera1",
+       "n": "Gasolinera",
+       "t": "Gasolina, bidones y un colgante",
+       "q": "momento=gasolinera&e=1"
+      },
+      {
+       "id": "super1",
+       "n": "Súper",
+       "t": "Curas, armas y cosas",
+       "q": "momento=super&e=1"
+      },
+      {
+       "id": "posada1",
+       "n": "Posada",
+       "t": "Tahúr, masaje y cama",
+       "q": "momento=posada&e=1"
+      }
+     ]
+    },
+    {
+     "n": "Etapa 2: Desierto",
+     "o": [
+      {
+       "id": "garaje2",
+       "n": "Garaje",
+       "t": "Reparar y mejorar piezas",
+       "q": "momento=garaje&e=2"
+      },
+      {
+       "id": "gasolinera2",
+       "n": "Gasolinera",
+       "t": "Gasolina, bidones y un colgante",
+       "q": "momento=gasolinera&e=2"
+      },
+      {
+       "id": "super2",
+       "n": "Súper",
+       "t": "Curas, armas y cosas",
+       "q": "momento=super&e=2"
+      },
+      {
+       "id": "posada2",
+       "n": "Posada",
+       "t": "Tahúr, masaje y cama",
+       "q": "momento=posada&e=2"
+      }
+     ]
+    },
+    {
+     "n": "Etapa 3: Montaña",
+     "o": [
+      {
+       "id": "garaje3",
+       "n": "Garaje",
+       "t": "Reparar y mejorar piezas",
+       "q": "momento=garaje&e=3"
+      },
+      {
+       "id": "gasolinera3",
+       "n": "Gasolinera",
+       "t": "Gasolina, bidones y un colgante",
+       "q": "momento=gasolinera&e=3"
+      },
+      {
+       "id": "super3",
+       "n": "Súper",
+       "t": "Curas, armas y cosas",
+       "q": "momento=super&e=3"
+      },
+      {
+       "id": "posada3",
+       "n": "Posada",
+       "t": "Tahúr, masaje y cama",
+       "q": "momento=posada&e=3"
+      }
+     ]
+    }
+   ]
   },
   {
-   "id": "calle",
-   "nombre": "La calle cortada",
-   "ruta": ""
+   "id": "encuentros",
+   "n": "Encuentros",
+   "foto": "encuentros.png",
+   "t": "Lo que puede salir por el camino. El autostop trae una carta mejor cuanto más lejos vais.",
+   "filas": [
+    {
+     "n": "Autostop",
+     "o": [
+      {
+       "id": "autostop1",
+       "n": "Etapa 1",
+       "t": "Trae una carta rara",
+       "q": "momento=autostop&e=1"
+      },
+      {
+       "id": "autostop2",
+       "n": "Etapa 2",
+       "t": "Trae una carta muy rara",
+       "q": "momento=autostop&e=2"
+      },
+      {
+       "id": "autostop3",
+       "n": "Etapa 3",
+       "t": "Trae una carta épica",
+       "q": "momento=autostop&e=3"
+      }
+     ]
+    },
+    {
+     "n": "Sorpresas",
+     "o": [
+      {
+       "id": "caravana",
+       "n": "Caravana abandonada",
+       "t": "Gasolina o chatarra",
+       "q": "momento=caravana&e=1"
+      },
+      {
+       "id": "mecanica",
+       "n": "Mecánica con furgoneta",
+       "t": "Un repaso por algo de dinero",
+       "q": "momento=mecanica&e=1"
+      },
+      {
+       "id": "baraja",
+       "n": "Mesa puesta",
+       "t": "Una carta para cada uno",
+       "q": "momento=baraja&e=1"
+      },
+      {
+       "id": "espejo",
+       "n": "Coche destrozado",
+       "t": "Un colgante a cambio de golpes",
+       "q": "momento=espejo&e=1"
+      },
+      {
+       "id": "emboscada",
+       "n": "Emboscada",
+       "t": "Una banda dura os espera",
+       "q": "momento=emboscada&e=2"
+      }
+     ]
+    }
+   ]
   }
  ],
  "mejoras": {
@@ -158,5 +576,56 @@
    "estado": "hecha",
    "nota": "La moto tiene 4 huecos, el sidecar 6 y el coche 8. Las bandas van a juego: flojas, medias y duras."
   }
- }
+ },
+ "borrar": [
+  "541ec4f8-3e16-48a0-b742-325dccfb9ef8",
+  "df488cc2-04df-44d9-b0d3-5a4f5a22f41f",
+  "a0d393f1-3040-49f9-94d6-5f07a18b5076",
+  "bd6898f2-3d68-5388-9ddb-68a3dee7eb76",
+  "c800c24d-e76c-5f3e-8990-f6b0dc7d2368",
+  "4c3b9bac-ab92-58dc-8b7d-2e6084be29c3",
+  "4354b3af-764c-5283-9301-3c74d2ad3844",
+  "2de97b2e-b2e3-5ae3-978e-30da82462200",
+  "ca1c62cf-2eb2-595f-adcf-49f89e9e41d7",
+  "519a9472-9f0e-5257-8055-287f9ed89a6f",
+  "d94b6fe2-9b0a-5b28-8c20-a42942afa53b",
+  "6d7036e1-3280-57aa-9c88-e56fac16181e",
+  "8d690f29-e3c1-5583-8fd1-ace861978b02",
+  "f81353ac-a05d-5881-af3f-c1bdf74b9067",
+  "9a5970a5-0fd0-5526-a63b-bf47c8e01861",
+  "aa2afd1f-9e4b-5356-b711-c4a4dad118b1",
+  "641ddb08-de8e-5cea-972d-7d03edb60591",
+  "2e46264d-c38f-5e1d-bb9c-02eaa1983471",
+  "9b214980-a69e-52c1-8b39-0441d2c9c18e",
+  "fb8dea5b-517b-5d27-8e79-508ab337dd6c",
+  "1c97eb1e-c863-54bf-868a-584a581be806",
+  "e4ec4380-ddcf-55c1-bd50-228d2a4173b3",
+  "72582551-c44a-51e7-ab1f-5c89efb7a0fe",
+  "2e929228-24f8-59bd-824a-4606ab50ba51",
+  "10ac5477-dadb-58f4-bb66-0c0a0e4b6f65",
+  "bdd1e5f8-d4ed-5474-8d42-732252059f6e",
+  "37154a37-6065-5006-90d4-84792bd07470",
+  "f5c46e0b-ecef-5545-9a28-10e165814d17",
+  "b3beb0d4-195b-52f8-bef7-413abe3ce2bc",
+  "44270219-8709-5057-b383-2c8de3e2fc9c",
+  "c0c24d91-9452-5595-b5de-a4ee8d9cc524",
+  "781c6333-a820-5b10-b40b-7f81c4fd8df2",
+  "68a4a0b1-affa-5ecf-ac2e-938081927e49",
+  "b285199d-ac0e-56c5-b0e6-938931cf2ff2",
+  "3a18dfae-280e-5239-9e28-e22040a1bc96",
+  "c8b720d8-9e5f-5f74-9be7-b4a051f89d09",
+  "e9f76b26-115e-5427-be66-da7c524b41f2",
+  "44316d1b-c1c8-5588-97da-4781d0117617",
+  "25ebf50a-68b8-556a-a388-865568fa7687",
+  "d7021923-d9e9-5386-ab7f-7676e7618238",
+  "a682fbe7-518b-474d-97b0-8c60ea894c2a",
+  "500ff3ca-6750-44a7-894b-55f1a1c3c638",
+  "34d741be-2e20-4e08-8b4a-a50dbec0f13c",
+  "d5f0aa38-0eb1-4a8c-ba5f-34ae476b68c2",
+  "e3523e00-a899-4341-9e0d-9d1d6290b5a4",
+  "65645e3d-fbf1-474d-8435-61a5bad13836",
+  "7af8bd60-58a6-49df-9ef1-43b49aaf49a9",
+  "a5451a9c-9ce2-4375-9e86-87efc9d33ce9",
+  "a5b57724-ace0-43bf-905e-5084c5a68a5d"
+ ]
 }
