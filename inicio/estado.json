@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T14:59:29+00:00",
+ "actualizado": "2026-12-30T15:44:23+00:00",
  "partes": [
   {
    "id": "partida",
@@ -8,8 +8,8 @@
    "estado": "probar",
    "ruta": "partida/",
    "foto": "partida.png",
-   "hay": "La huida entera: carretera, asaltos por turnos, tiendas, pueblos con guardias y cuenta atrás, posada y tres etapas. La gasolina da para dos tramos y el mapa enseña hasta dónde llegáis.",
-   "falta": "Jugar online los cuatro y los diseños de pantalla de Diego."
+   "hay": "La huida entera: carretera, asaltos por turnos, tiendas, pueblos con guardias y cuenta atrás, posada y tres etapas. Solo, o con amigos: cada uno en su ordenador, repartiendo los asientos como queráis.",
+   "falta": "Los diseños de pantalla de Diego."
   }
  ],
  "secciones": [
