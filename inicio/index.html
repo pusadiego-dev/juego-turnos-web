@@ -377,8 +377,19 @@ $('bpc').onclick = () => { document.fullscreenElement ? document.exitFullscreen(
 addEventListener('keydown', e => { if (e.key === 'F2') { e.preventDefault(); apuntar(); } });
 addEventListener('hashchange', ruta);
 
+async function leerDecisiones() {
+  const d = await fetch('decisiones.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!d || JSON.stringify(d) === JSON.stringify(dec) || $('ld').contains(document.activeElement)) return;
+  // Al llegar puntos nuevos se conservan los grupos abiertos y lo que se estuviera escribiendo.
+  puntos().forEach(guardarNota);
+  const abiertos = dec && new Set(dec.grupos.filter((g, i) => $('ld').children[i].open).map(g => g.titulo));
+  dec = d.grupos.length ? d : null;
+  if (!dec) return;
+  montarDecisiones();
+  if (abiertos) dec.grupos.forEach((g, i) => $('ld').children[i].open = abiertos.has(g.titulo));
+}
 async function leerEstado() {
-  try { const r = await fetch('estado.json?t=' + Date.now()); if (!r.ok) throw 0; est = await r.json(); if (!dec) { const d = await fetch('decisiones.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null); if (d && d.grupos.length) { dec = d; montarDecisiones(); } } pintar(); }
+  try { const r = await fetch('estado.json?t=' + Date.now()); if (!r.ok) throw 0; est = await r.json(); await leerDecisiones(); pintar(); }
   catch { if (!est.partes.length) nota('No se ha podido leer el estado. Recarga la página.', true); }
 }
 addEventListener('focus', () => { if (!actual) { leerEstado(); Mejoras.sincronizar(); } });

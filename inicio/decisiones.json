@@ -104,6 +104,22 @@
      "titulo": "Un coche reventado, más fácil de alcanzar",
      "hoy": "Con el coche destrozado y en lo más difícil no te pillaban: solo tuviste un asalto en 40 km.",
      "mia": "Que un coche muy dañado corra menos y sea más fácil que os asalten."
+    },
+    {
+     "id": "parado",
+     "uid": "519a9472-9f0e-5257-8055-287f9ed89a6f",
+     "titulo": "Que vengan a por ti si te paras",
+     "hoy": "Con la moto te paraste y los enemigos no fueron a atraparte.",
+     "tuya": "Que vengan a pillarte cuando la moto se para, por lo que sea.",
+     "mia": "Si te quedas quieto más de un par de segundos con una banda cerca, te rodean y empieza el asalto."
+    },
+    {
+     "id": "moto-loca",
+     "uid": "d94b6fe2-9b0a-5b28-8c20-a42942afa53b",
+     "titulo": "La moto que se descontrola",
+     "hoy": "Se puso a dar volteretas sin parar y se salió de la pantalla. El caos te gusta, pero con un límite.",
+     "tuya": "Cuando haga demasiadas locuras, que vuelva a la carretera parada y parpadeando, ponga «Arrancando 3, 2, 1» y siga.",
+     "mia": "Vuelve si se sale de la pantalla o lleva unos 2 segundos dando volteretas. Mientras parpadea nadie puede tocarla. Pierde un poco de vida, menos que al caerte en una rampa."
     }
    ]
   },
