@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T15:44:23+00:00",
+ "actualizado": "2026-12-31T01:33:58+00:00",
  "partes": [
   {
    "id": "partida",
@@ -8,7 +8,7 @@
    "estado": "probar",
    "ruta": "partida/",
    "foto": "partida.png",
-   "hay": "La huida entera: carretera, asaltos por turnos, tiendas, pueblos con guardias y cuenta atrás, posada y tres etapas. Solo, o con amigos: cada uno en su ordenador, repartiendo los asientos como queráis.",
+   "hay": "La huida entera: carretera, asaltos por turnos, tiendas, pueblos con guardias y cuenta atrás, posada y tres etapas. Solo, o con amigos: cada uno en su ordenador, con tiendas y posada por separado y un carrito común.",
    "falta": "Los diseños de pantalla de Diego."
   }
  ],
@@ -495,7 +495,7 @@
       {
        "id": "caravana",
        "n": "Caravana abandonada",
-       "t": "Gasolina o chatarra",
+       "t": "Chatarra o dinero",
        "q": "momento=caravana&e=1"
       },
       {
