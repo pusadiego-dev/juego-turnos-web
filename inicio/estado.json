@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T15:17:57+00:00",
+ "actualizado": "2026-12-31T15:27:53+00:00",
  "partes": [
   {
    "id": "partida",
@@ -8,7 +8,7 @@
    "estado": "probar",
    "ruta": "partida/",
    "foto": "partida.png",
-   "hay": "La huida entera, de la cabaña a Villarraso. Solo: siempre en coche y al volante, con los autostopistas que recojas. Con amigos: 2 en moto, 3 en sidecar y 4 en coche, uno por asiento. Cada personaje tiene 4 stats del 1 al 5.",
+   "hay": "La huida entera, de la cabaña a Villarraso. Solo: siempre en coche y al volante, con quien saques de los refugios. Con amigos: 2 en moto, 3 en sidecar y 4 en coche, uno por asiento. Cada personaje tiene 4 stats del 1 al 5.",
    "falta": "Los diseños de pantalla de Diego."
   }
  ],
