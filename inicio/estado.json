@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T01:55:35+00:00",
+ "actualizado": "2026-12-31T10:42:34+00:00",
  "partes": [
   {
    "id": "partida",
@@ -8,7 +8,7 @@
    "estado": "probar",
    "ruta": "partida/",
    "foto": "partida.png",
-   "hay": "La huida entera: la cabaña de la que se sale, carretera, asaltos por turnos, tiendas, pueblos con guardias y cuenta atrás, posada y tres etapas. Solo, o con amigos: cada uno en su ordenador, con tiendas y posada por separado y un carrito común.",
+   "hay": "La huida entera, de la cabaña a Villarraso. Solo: siempre en coche y al volante, con los autostopistas que recojas. Con amigos: 2 en moto, 3 en sidecar y 4 en coche, uno por asiento. Cada personaje tiene 4 stats del 1 al 5.",
    "falta": "Los diseños de pantalla de Diego."
   }
  ],
@@ -185,7 +185,7 @@
    "id": "cartas",
    "n": "Combate de cartas",
    "foto": "cartas.png",
-   "t": "El asalto por turnos, directo. Lleváis las cartas y mejoras que se suelen tener en esa etapa.",
+   "t": "El asalto por turnos, directo. Llevas las cartas y mejoras que se suelen tener en esa etapa.",
    "filas": [
     {
      "n": "Etapa 1: Llanura",
@@ -464,7 +464,7 @@
    "id": "encuentros",
    "n": "Encuentros",
    "foto": "encuentros.png",
-   "t": "Lo que puede salir por el camino. El autostop trae una carta mejor cuanto más lejos vais.",
+   "t": "Lo que puede salir por el camino. El autostop es un trozo de carretera con gente que recoger.",
    "filas": [
     {
      "n": "Autostop",

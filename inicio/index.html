@@ -142,14 +142,13 @@ dialog form{display:grid;gap:14px}
 <header><div class="an"><div class="fi"><div><h1>Huida a Villarraso</h1><p class="gris">Menú de pruebas. <span id="act"></span></p></div>
 <nav><a href="#decisiones" id="nde" hidden>Decisiones <span id="cde"></span></a><a href="#partida">Partida</a><span id="nse"></span><a href="#mejoras">Mejoras <span id="cu"></span></a></nav></div></div></header>
 <main>
-<section id="partida"><div class="an gran"><img src="img/partida.png" alt=""><div><h2>Partida completa</h2><p id="phay"></p><div class="bos"><button class="pri" data-ir="nueva">Partida nueva</button><button data-ir="seguir">Seguir la que dejé</button></div><p class="gris">La nueva empieza desde el principio: solo o con amigos (cada uno en su ordenador, con un enlace), vehículo y personajes. Al arrancar sustituye a la que tengas guardada; la de con amigos se guarda aparte y se sigue desde «Con amigos».</p></div></div></section>
+<section id="partida"><div class="an gran"><img src="img/partida.png" alt=""><div><h2>Partida completa</h2><p id="phay"></p><div class="bos"><button class="pri" data-ir="nueva">Partida nueva</button><button data-ir="seguir">Seguir la que dejé</button></div><p class="gris">La nueva empieza desde el principio: solo, o con amigos (cada uno en su ordenador, con un enlace). Al arrancar sustituye a la que tengas guardada; la de con amigos se guarda aparte y se sigue desde «Con amigos».</p></div></div></section>
 <section id="decisiones" hidden><div class="an"><h2 id="dti"></h2><p class="gris">Lo que queda por hacer y lo que me has contado hoy. Cada punto se contesta con un toque y se guarda solo. Un comentario también cuenta como respuesta. En el juego no cambia nada hasta que me lo pidas en el chat.</p>
 <div id="dsi"></div>
 <div id="ld"></div>
 <details id="dcu" hidden><summary id="dcs"></summary><ul id="dcl"></ul></details>
 <div class="dfi"><p><b id="dre"></b><span id="dgu"></span></p><span><button class="pri" id="dsg">Ir al siguiente</button> <button class="pri" id="dco">Copiar aviso para el chat</button></span></div></div></section>
 <section id="partes"><div class="an"><h2>Probar por separado</h2><p class="gris">Es el mismo juego que la partida completa, y no toca la que tengas guardada. Dentro, el botón amarillo de la derecha (o la tecla F2) para el juego y apunta una mejora.</p></div>
-<div class="veh"><div class="an"><span id="tve">Vehículo</span><div class="eli" role="group" aria-labelledby="tve" id="eve"></div></div></div>
 <div class="an" id="lp"></div></section>
 <section id="mejoras"><div class="an"><h2>Mejoras</h2><p class="gris">Marca las que quieres que haga Claude y pídeselo en el chat.</p>
 <div id="asi"><div class="aviso" id="acceso" hidden><p id="tacc">Entra con tu nombre y tu PIN del juego para que la lista se guarde en internet. Mientras tanto se queda en este navegador.</p>
@@ -184,9 +183,10 @@ dialog form{display:grid;gap:14px}
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...hijos) => { const e = Object.assign(document.createElement(tag), props); e.append(...hijos.filter(h => h != null)); return e; };
 let est = {partes: [], secciones: [], mejoras: {}};
-const VEHICULOS = [['coche', 'Coche'], ['sidecar', 'Sidecar'], ['moto', 'Moto']], DIFICULTADES = [['1', 'Fácil'], ['2', 'Normal'], ['3', 'Difícil']];
+const DIFICULTADES = [['1', 'Fácil'], ['2', 'Normal'], ['3', 'Difícil']];
 const guardado = (k, x) => { try { return localStorage.getItem(k) || x; } catch { return x; } };
-const elige = {v: guardado('menu.vehiculo', 'coche'), d: guardado('menu.dificultad', '2')};
+// Un jugador va siempre en coche. La moto y el sidecar, con amigos.
+const elige = {v: 'coche', d: guardado('menu.dificultad', '2')};
 // Todo lo que se puede abrir. Las direcciones de cada momento las entiende el juego (principal.gd, _huida).
 const todas = () => [{id: 'nueva', nombre: 'Partida nueva', tema: 'Partida completa', ruta: 'partida/?momento=nueva'}, {id: 'seguir', nombre: 'Partida guardada', tema: 'Partida completa', ruta: 'partida/'}, {id: 'partida', nombre: 'Partida completa', tema: 'Partida completa', ruta: 'partida/'}]
   .concat((est.secciones || []).flatMap(s => s.filas.flatMap(f => f.o.map(o => ({id: o.id, nombre: s.n + ', ' + f.n.toLowerCase() + ', ' + o.n.toLowerCase(), tema: s.n, ruta: 'partida/?' + o.q, dificil: s.dificultad})))));
@@ -212,7 +212,6 @@ function elegir(caja, opciones, k, clave) {
 }
 function pintarPartes() {
   $('phay').textContent = est.partes[0]?.hay || '';
-  elegir($('eve'), VEHICULOS, 'v', 'menu.vehiculo');
   $('nse').replaceChildren(...est.secciones.map(s => el('a', {href: '#' + s.id, textContent: s.n})));
   $('lp').replaceChildren(...est.secciones.map(s => {
     const tit = el('h3', {textContent: s.n}); tit.style.fontSize = '28px';
@@ -396,7 +395,7 @@ let actual = null, captura = null;
 function ruta() {
   // #jugar/jefe2.moto.3: qué, en qué vehículo y con qué dificultad.
   const [, id, v, d] = location.hash.match(/^#jugar\/(\w+)(?:\.(\w+)\.(\d))?$/) || [], x = id && todas().find(x => x.id === id);
-  const p = x && {...x, ruta: x.ruta + (x.ruta.includes('momento=') && x.id !== 'nueva' ? '&v=' + (v || elige.v) + (x.dificil ? '&d=' + (d || elige.d) : '') : '')};
+  const p = x && {...x, ruta: x.ruta + (x.ruta.includes('momento=') && x.id !== 'nueva' ? '&v=' + elige.v + (x.dificil ? '&d=' + (d || elige.d) : '') : '')};
   if ((p && p.ruta) === (actual && actual.ruta)) return;
   if (document.querySelector('#dfe[open]')) $('dfe').close();
   const habia = !!actual;
