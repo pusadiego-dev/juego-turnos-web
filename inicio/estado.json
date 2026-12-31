@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T01:33:58+00:00",
+ "actualizado": "2026-12-31T01:55:35+00:00",
  "partes": [
   {
    "id": "partida",
@@ -8,7 +8,7 @@
    "estado": "probar",
    "ruta": "partida/",
    "foto": "partida.png",
-   "hay": "La huida entera: carretera, asaltos por turnos, tiendas, pueblos con guardias y cuenta atrás, posada y tres etapas. Solo, o con amigos: cada uno en su ordenador, con tiendas y posada por separado y un carrito común.",
+   "hay": "La huida entera: la cabaña de la que se sale, carretera, asaltos por turnos, tiendas, pueblos con guardias y cuenta atrás, posada y tres etapas. Solo, o con amigos: cada uno en su ordenador, con tiendas y posada por separado y un carrito común.",
    "falta": "Los diseños de pantalla de Diego."
   }
  ],
