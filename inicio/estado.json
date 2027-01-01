@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-01T19:08:43+00:00",
+ "actualizado": "2027-01-01T19:46:49+00:00",
  "partes": [
   {
    "id": "partida",
@@ -300,6 +300,29 @@
    "foto": "pueblo.png",
    "t": "A pie: guardias, cuenta atrás y botín.",
    "filas": [
+    {
+     "n": "En pruebas: pelea y órdenes nuevas",
+     "o": [
+      {
+       "id": "pelea1",
+       "n": "Pueblo de prueba, llanura",
+       "t": "Tres armas que pesan, y mandas a tus compañeros señalando",
+       "q": "momento=pelea&e=1"
+      },
+      {
+       "id": "pelea2",
+       "n": "Pueblo de prueba, desierto",
+       "t": "Tres armas que pesan, y mandas a tus compañeros señalando",
+       "q": "momento=pelea&e=2"
+      },
+      {
+       "id": "pelea3",
+       "n": "Pueblo de prueba, montaña",
+       "t": "Tres armas que pesan, y mandas a tus compañeros señalando",
+       "q": "momento=pelea&e=3"
+      }
+     ]
+    },
     {
      "n": "Etapa 1: Llanura",
      "o": [
